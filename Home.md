@@ -21,3 +21,7 @@ This library is based on the [Smartcar Core](https://github.com/platisd/smartcar
 [API documentation]:API-documentation
 [Example sketches]:Example-sketches
 [Hardware schematics]:Hardware-schematics
+
+## Contents
+
+All code contained in this repository, is covered by **GPLv3**. Text and other media are published under the **CC BY-SA 4.0**. Please respect the open source licenses of this project. :+1:
