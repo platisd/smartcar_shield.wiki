@@ -2,7 +2,7 @@
 Here you can find the [Autonomous-Car Arduino Library](https://github.com/platisd/AndroidCar/) API documentation that will allow you to control the Autonomous Car made by Team Pegasus and read data from various sensors on it. You can find the various accessible API components as well as usage examples. If you want to review how these components are used in a common sketch, please refer to the [Example sketches](Example-sketches) section. Currently, the library supports the following sensors:
 
 * The the **HC-SR04, SRF05 and SRF08** ultra sound sensors that measure distance.
-* The **SHARP GP2D120, GP2Y0A02 and GP2Y0A21 ** infrared sensors  that measure distance.
+* The **SHARP GP2D120, GP2Y0A02 and GP2Y0A21** infrared sensors  that measure distance.
 * The **L3G4200D** gyroscope, which returns angular displacement from an initial position.
 * A **wheel encoder**, which returns pulses that can be mapped to centimeters.
 
