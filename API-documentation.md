@@ -1,5 +1,5 @@
 ## Introduction
-Here you can find the [Autonomous-Car Arduino Library](https://github.com/platisd/AndroidCar/) API documentation that will allow you to control the Autonomous Car made by Team Pegasus and read data from various sensors on it. You can find the various accessible API components as well as usage examples. If you want to review how these components are used in a common sketch, please refer to the [Example sketches](Example-sketches) section. Currently, the library supports the following sensors:
+Here you can find the [Smartcar shield](https://github.com/platisd/AndroidCar/) library's API documentation that will allow you to control the Smartcar platform and read data from various sensors on it. You can find the various accessible API components as well as usage examples. If you want to review how these components are used in a common sketch, please refer to the [Example sketches](Example-sketches) section. Currently, the library supports the following sensors:
 
 * The the **HC-SR04, SRF05 and SRF08** ultra sound sensors that measure distance.
 * The **SHARP GP2D120, GP2Y0A02 and GP2Y0A21** infrared sensors  that measure distance.
@@ -11,19 +11,19 @@ You can use as many infrared and ultra sound sensors your development platform a
 ## Contents
 * [Dependencies](#dependencies)
 * [API Components](#api-components)
-    * [Car(unsigned short steeringWheelPin, unsigned short escPin)](#carunsigned-short-steeringwheelpin-unsigned-short-escpin)
+    * [Car(unsigned short orientation)](#carunsigned-short-orientation)
         * [void begin()](#void-begin)
-        * [void setSpeed(float speed)](#float-setspeedint-speed)
+        * [void setSpeed(float speed)](#void-setspeedfloat-speed)
         * [void setAngle(int degrees)](#void-setangleint-degrees)
         * [int getSpeed()](#int-getspeed)
         * [int getAngle()](#int-getangle)
         * [void stop()] (#void-stop)
-        * [void enableCruiseControl(float Kp, float Ki, float Kd, unsigned short frequency)]
-        * [void disableCruiseControl()]
-        * [void updateMotors()]
-        * [void go(int centimeters)]
-        * [void rotate(int degrees)]
-        * [void setMotorSpeed(int leftMotorSpeed, int rightMotorSpeed)]
+        * [void enableCruiseControl(float Kp, float Ki, float Kd, unsigned short frequency)](#void-enablecruisecontrolfloat-kp-float-ki-float-kd-unsigned-short-frequency)
+        * [void disableCruiseControl()](#void-disablecruisecontrol)
+        * [void updateMotors()](#void-updatemotors)
+        * [void go(int centimeters)](#void-goint-centimeters)
+        * [void rotate(int degrees)](#void-rotateint-degrees)
+        * [void setMotorSpeed(int leftMotorSpeed, int rightMotorSpeed)](#void-setmotorspeedint-leftmotorspeed-int-rightmotorspeed)
     * [Sonar()](#sonar)
         * [void attach(int triggerPin, int echoPin)](#void-attachint-triggerpin-int-echopin)
         * [unsigned int getDistance()](#unsigned-int-getdistance)
