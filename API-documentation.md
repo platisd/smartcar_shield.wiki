@@ -69,7 +69,7 @@ The constructor of a Car instance. You have to _instantiate_ a Car in order to b
 
 **Note:** the method can _optionally_ receive one argument, specifying the orientation of the shield and whether the terminals intended for the right motors are connected to the right and the left to the left. If you have followed the default setup, you do not need to supply any argument. In the opposite case, you will need to supply ``Car::INVERTED`` as an argument to the constructor.
 
-**Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
+**Note:** If you are going to utilize sensors to enrich the car's movement (i.e. `go`, `rotate` or cruise control) then you **must** instantiate the Car **after** the sensors.
 
 **Example**
 ```arduino
