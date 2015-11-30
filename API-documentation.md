@@ -77,7 +77,7 @@ The constructor of a Car instance. You have to _instantiate_ a Car in order to b
 #include <Smartcar.h>
 
 Car car;
-//Car car(Car::INVERTED); //could have also be used like this if you want to use inverted orientation
+//Car car(Car::INVERTED); //could have also been used like this if you want to use inverted orientation
 
 void setup(){
   // put your setup code here, to run once:
@@ -186,6 +186,14 @@ car.setAngle(300); //an invalid value
 currentAngle = car.getAngle(); //currentSpeed == 90 or whatever the maximum degrees are
 ```
 
+### void stop()
+Makes a good effort to stop the car. Due to the absence of dynamic breaking, there is no way to force the wheels to "lock", in order to prevent movement. This method tries to spin the wheels towards the opposite direction for a very small amount of time, but does _not_ guarantee that the vehicle will immediately stop, due to inertia.
+
+**Example**
+```arduino
+car.stop();
+```
+
 ### void enableCruiseControl(float Kp, float Ki, float Kd, unsigned short frequency)
 Enables the cruise control mode. When the vehicle is in this mode, it tries to maintain its ground speed, as measured by the encoders. The speed will be stable, regardless of the weight of the car or the battery voltage.
 
@@ -213,7 +221,7 @@ car.disableCruiseControl();
 ```
 
 ### void updateMotors()
-Updates the PID controller. If you want to use cruise control, then this must be in the main `loop`. If the vehicle is not in cruise control mode, this method will have no effect.
+Updates the PID controller. If you want to use cruise control, then this **must** be in the main `loop`. If the vehicle is not in cruise control mode, this method will have no effect.
 
 **Example**
 ```arduino
@@ -222,13 +230,57 @@ void loop(){
 }
 ```
 
-
 ### void go(int centimeters)
+Allows the vehicle to travel the specified distance in centimeters. The sign of the value, implies the direction, with positive values causing the car to drive forward for the specified distance and the negative ones, backward.
+
+**Note:** In order to use this method, you must have used at least one encoder in the `Car::begin` function.
+
+**Example**
+
+Drive 100 centimeters (1 meter) forward
+```arduino
+car.go(100);
+```
+Drive 50 centimeters backward
+```arduino
+car.go(-50);
+```
 
 ### void rotate(int degrees)
+Allows the vehicle to rotate around its axis according to the specified degrees. The sign of the value, implies the direction, with positive values causing the car to rotate clockwise and the negative values, counter clockwise. The car rotates by having the motors on one side spinning and the other side immobilized.
 
+**Note:** In order to use this method, you must have used a gyroscope in the `Car::begin` function.
+**Note:** Do not expect absolute accuracy using this method. Apart of the gyroscope's hardware limitations, even if the car stops spinning the wheels when it has reached the desired degree, due to inertia there can be some drift.
+
+**Example**
+
+Rotate 90 degrees clockwise
+```arduino
+car.rotate(90);
+```
+Drive 60 degrees counter clockwise
+```arduino
+car.rotate(-60);
+```
 ### void setMotorSpeed(int leftMotorSpeed, int rightMotorSpeed)
+Use this method to manually control the speed of each side. Use this method if you want to drive the vehicle in a customized manner. The first argument is intended for the left motor and the second argument controls the right motor. The range of the values is the same as with `setSpeed` when not in the cruise control mode. The sign of the values implies direction, where positive stands for forward and negative for backward.
 
+**Note:** This won't work while cruise control is enabled.
+
+**Example**
+
+A movement equivalent to:
+``
+car.setSpeed(200);
+car.setAngle(0);
+```
+```arduino
+car.setMotorSpeed(200,200);
+```
+Rotating fast around its axis, counter clockwise, spinning wheels on both sides.
+```arduino
+car.setMotorSpeed(-200,200);
+```
 
 ### SR04()
 The constructor of a Sonar instance, representing programmatically an ultra sound sensor that measures distance. You have to _instantiate_ a Sonar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
