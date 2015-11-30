@@ -21,7 +21,7 @@ The platform is equipped the necessary hardware and software to perform the foll
    * [Start-up guide]
    * [API documentation]
    * [Example sketches]
-   * FAQ
+   * [FAQ](FAQ)
    * Library documentation
 
 [Start-up guide]:Start-up-guide
