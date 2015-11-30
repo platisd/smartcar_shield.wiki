@@ -187,10 +187,41 @@ currentAngle = car.getAngle(); //currentSpeed == 90 or whatever the maximum degr
 ```
 
 ### void enableCruiseControl(float Kp, float Ki, float Kd, unsigned short frequency)
+Enables the cruise control mode. When the vehicle is in this mode, it tries to maintain its ground speed, as measured by the encoders. The speed will be stable, regardless of the weight of the car or the battery voltage.
+
+**Note:** The arguments of this method are _optional_. Insert your own if you wish to optimize the PID controller algorithm. For more information on how to do that, please refer to the [FAQ].
+**Note:** In order to use cruise control, you must have used at least one encoder in the `Car::begin` function.
+**Note:** In order to use controls, you have to put the `updateMotors` method in the `loop`.
+
+**Example**
+
+Using the default PID values:
+```arduino
+car.enableCruiseControl();
+```
+Using custom PID values. The first value is the P, the second is the I, the third is the D and the last one is the frequency that the controller algorithm is updated. You do not have to provide all of the arguments. If you want to just define the P,I and D values leaving the frequency as is, then just don't provide a fourth argument.
+```arduino
+car.enableCruiseControl(2.0,0,5.0,60);
+```
 
 ### void disableCruiseControl()
+Disables the cruise control mode and puts the car back into the normal mode.
+
+**Example**
+```arduino
+car.disableCruiseControl();
+```
 
 ### void updateMotors()
+Updates the PID controller. If you want to use cruise control, then this must be in the main `loop`. If the vehicle is not in cruise control mode, this method will have no effect.
+
+**Example**
+```arduino
+void loop(){
+   car.updateMotors();
+}
+```
+
 
 ### void go(int centimeters)
 
