@@ -60,7 +60,7 @@ The above lines must be written **every** time, if you want to use the Smartcar 
 ### Car(unsigned short orientation)
 The constructor of a Car instance. You have to _instantiate_ a Car in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
 
-**Note** the method can _optionally_ receive one argument, specifying the orientation of the shield and whether the terminals intended for the right motors are connected to the right and the left to the left. If you have followed the default setup, you do not need to supply any argument. In the opposite case, you will need to supply ``Car::INVERTED`` as an argument to the constructor.
+**Note:** the method can _optionally_ receive one argument, specifying the orientation of the shield and whether the terminals intended for the right motors are connected to the right and the left to the left. If you have followed the default setup, you do not need to supply any argument. In the opposite case, you will need to supply ``Car::INVERTED`` as an argument to the constructor.
 
 **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
 
@@ -84,26 +84,29 @@ void loop(){
 ### void begin(Odometer encoder1, Odometer encoder2, Gyroscope gyro);
 Always use this function **first** in the `void setup()` in order to initialize the car. This function initializes the motor pins.
 
+**Note:** The method can _optionally_ receive up to three arguments, depending on the functionality you want to achieve. If you just want to move the car manually around, then you do not need to provide any arguments. If you want the car to rotate at specified degrees (using ``rotate(int degrees)``), you should  provide a gyroscope as an argument and/or if you want the car to move at specified distances and be able to be in cruise control mode, you should attach one or two encoders. If you want the full functionality, provide all three arguments (recommended).
+
+**Note:** Please **always** instantiate the sensors before the car!
+
 **Example**
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
-#include <Wire.h>
-
-const int SERVO_PIN = 4;
-const int ESC_PIN = 6;
-
-Car car(SERVO_PIN, ESC_PIN);
-
-void setup(){
-  car.begin();
-}
-
-void loop(){
-  // put your main code here, to run repeatedly:
-}
+Car car(); //basic car
 ```
-
+```arduino
+Car car(gyro); //car that is able to rotate
+```
+```arduino
+Car car(encoderRight); //car that is able to go to specific distances and do basic cruise control
+```
+```arduino
+Car car(encoderRight, encoderLeft); //car that is able to go to specific distances and do cruise control
+```
+```arduino
+Car car(encoderRight, gyro); //car that is able to rotate, go to specific distances and do basic cruise control
+```
+```arduino
+Car car(encoderRight, encoderLeft, gyro); //car that is able to rotate, go to specific distances and do cruise control
+```
 ### void setSpeed(int speed)
 Set the speed that the motors will run. The variable `int speed`, is in reality how much you want to deviate from the "neutral" (immobilized) state, in microseconds. If for example the ESC's neutral state is at 1500 μsec then `setSpeed(-500)`, is interpreted usually as the maximum reverse speed, while `setSpeed(500)` is full speed forward speed. The maximum and minimum values of `int speed` are defined in the constants `MAX_FRONT_SPEED` and `MAX_BACK_SPEED`, which can be found in [AndroidCar/Car.cpp](https://github.com/platisd/AndroidCar/blob/master/Car.cpp). If an out of range value is supplied, either too large or too small, it will be constrained to the maximum and minimum allowed values respectively.
 
