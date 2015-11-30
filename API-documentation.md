@@ -13,7 +13,7 @@ You can use as many infrared and ultra sound sensors your development platform a
 * [API Components](#api-components)
     * [Car(unsigned short steeringWheelPin, unsigned short escPin)](#carunsigned-short-steeringwheelpin-unsigned-short-escpin)
         * [void begin()](#void-begin)
-        * [void setSpeed(int speed)](#void-setspeedint-speed)
+        * [void setSpeed(float speed)](#float-setspeedint-speed)
         * [void setAngle(int degrees)](#void-setangleint-degrees)
         * [int getSpeed()](#int-getspeed)
         * [int getAngle()](#int-getangle)
@@ -86,88 +86,97 @@ Always use this function **first** in the `void setup()` in order to initialize 
 
 **Note:** The method can _optionally_ receive up to three arguments, depending on the functionality you want to achieve. If you just want to move the car manually around, then you do not need to provide any arguments. If you want the car to rotate at specified degrees (using ``rotate(int degrees)``), you should  provide a gyroscope as an argument and/or if you want the car to move at specified distances and be able to be in cruise control mode, you should attach one or two encoders. If you want the full functionality, provide all three arguments (recommended).
 
-**Note:** Please **always** instantiate the sensors before the car!
+**Note:** Please **always** instantiate the sensors _before_ the Car!
 
 **Example**
+The Smartcar basic setup
 ```arduino
-Car car(); //basic car
+Car car();
 ```
+A Smartcar that is able to rotate
 ```arduino
 Car car(gyro); //car that is able to rotate
 ```
+A Smartcar that is able to go to specific distances and do basic cruise control
 ```arduino
-Car car(encoderRight); //car that is able to go to specific distances and do basic cruise control
+Car car(encoderRight);
 ```
+A Smartcar that is able to go to specific distances and do basic cruise control
 ```arduino
-Car car(encoderRight, encoderLeft); //car that is able to go to specific distances and do cruise control
+Car car(encoderRight, encoderLeft);
 ```
+A Smartcar that is able to rotate, go to specific distances and do basic cruise control
 ```arduino
-Car car(encoderRight, gyro); //car that is able to rotate, go to specific distances and do basic cruise control
+Car car(encoderRight, gyro);
 ```
+A Smartcar that is able to rotate, go to specific distances and do cruise control
 ```arduino
-Car car(encoderRight, encoderLeft, gyro); //car that is able to rotate, go to specific distances and do cruise control
+Car car(encoderRight, encoderLeft, gyro);
 ```
-### void setSpeed(int speed)
-Set the speed that the motors will run. The variable `int speed`, is in reality how much you want to deviate from the "neutral" (immobilized) state, in microseconds. If for example the ESC's neutral state is at 1500 μsec then `setSpeed(-500)`, is interpreted usually as the maximum reverse speed, while `setSpeed(500)` is full speed forward speed. The maximum and minimum values of `int speed` are defined in the constants `MAX_FRONT_SPEED` and `MAX_BACK_SPEED`, which can be found in [AndroidCar/Car.cpp](https://github.com/platisd/AndroidCar/blob/master/Car.cpp). If an out of range value is supplied, either too large or too small, it will be constrained to the maximum and minimum allowed values respectively.
-
+### void setSpeed(float speed)
+Set the speed that the motors will run. The variable `int speed`, is in reality how much you want to deviate from the "neutral" (immobilized) state. The method will receive two kind of arguments, depending on whether we are on the cruise control mode or not. If we are on cruise control, then its input is the actual (ground) speed of the car, in meters/sec. The car will try to maintain that speed, regardless of how heavy it is, or how charged the batteries are. If we are not on cruise control, then the input corresponds to the (PWM) signal that is fed to the motors. Its range is from 0 (immobilized) to 255 (full speed).
+In both cases, the sign of the argument implies the direction that the car will move, with positive making the car move forward and negative, backward. Furthermore, if an out of range value is supplied, either too large or too small, it will be constrained to the maximum and minimum allowed values respectively. You can find the maximum and minimum allowed speed for both modes in [Car.cpp](https://github.com/platisd/smartcar-shield/blob/master/Car.cpp) and particularly the values `MAX_FRONT_RAW_SPEED`, `MAX_BACK_RAW_SPEED`, `MAX_BACK_CRUISE_SPEED` and `MAX_FRONT_CRUISE_SPEED`.
 
 **Example**
+If cruise control mode is OFF: Set the speed to 200, moving forward
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
-#include <Wire.h>
-
-const int SERVO_PIN = 4;
-const int ESC_PIN = 6;
-
-Car car(SERVO_PIN, ESC_PIN);
-
-void setup(){
-  car.begin();
-  car.setSpeed(0); //make sure you immobilize the car after you've started it
-  delay(1000); //wait for one second
-}
-
-void loop(){
- car.setSpeed(200); //writes the value of 1500 μsec to the ESC
- delay(1000);
- car.setSpeed(-200); //writes the value of 1300 μsec to the ESC
- delay(1000);
-}
+car.setSpeed(200);
+```
+If cruise control mode is OFF: Set the speed to 255, moving backward
+```arduino
+car.setSpeed(-255);
+```
+If cruise control mode is ON: Set the speed to 1.5 meters per second, moving forward
+```arduino
+car.setSpeed(1.5);
+```
+If cruise control mode is ON: Set the speed to 2 meters per second, moving backward
+```arduino
+car.setSpeed(-2);
 ```
 
 ### void setAngle(int degrees)
-Sets the steering wheel angle, that will allow you to steer the car. The minimum and the maximum degrees that the steering wheel can deviate from the "middle" or "straight" position, are defined in `MAX_RIGHT_DEGREES` and `MAX_LEFT_DEGREES` at [AndroidCar/Car.cpp](https://github.com/platisd/AndroidCar/blob/master/Car.cpp). Usually, the Servo motor's shaft is at its "middle" position at 0 degrees and can go from -90 to 90 degrees. Therefore, when `int degrees = 0` the steering wheel is at its "middle" position, as defined by the `STRAIGHT_WHEELS` in [AndroidCar/Car.cpp](https://github.com/platisd/AndroidCar/blob/master/Car.cpp). 
+Sets the steering wheel angle, that will allow you to steer the car. As an argument, you supply how many degrees you want to deviate from going straight which is at 0 degrees. If you want to turn left, then you should supply an argument with a negative value, while if you want to turn right, then the argument should contain a positive value. The maximum degrees the car can deviate towards the left or right from the middle position which is defined in `STRAIGHT_WHEELS`, can be found in `MAX_RIGHT_DEGREES` and `MAX_LEFT_DEGREES` at [Car.cpp]https://github.com/platisd/smartcar-shield/blob/master/Car.cpp).
+The vehicle will turn, using the speed that is already set, using `setSpeed`. If it is stopped, then setting an angle will not do anything, until setting a speed.
+Unless the car is equipped with a servo motor that handles the steering, then it can only simulate the steering, by making the motors on one of its sides, run faster than the other. For example, turning 45 degrees left, means that the left side motors, run at half the set speed than their right side counterparts. In order for the car to turn 90 degrees to the right, the right side's motors are immobilized, while left side motors run at the specified speed. While on cruise control, the vehicle will try to simulate a differential axis while turning, by keeping the total combined rate of rotation of the two motors, stable. Keep this in mind, when you have attached just one encoder.
 
 **Example**
+Set the angle to 20 degrees to the left
 ```arduino
-car.setAngle(-20); //20 degrees (usually) to the left
-car.setAngle(20); //20 degrees (usually) to the right
+car.setAngle(-20);
+```
+Set the angle to 60 degrees to the right
+```arduino
+car.setAngle(60);
+```
+Set the angle to 0, in order to move straight
+```arduino
+car.setAngle(0);
 ```
 
 ### int getSpeed()
-Returns the speed currently supplied to the ESC. If the user has previously supplied an out of range value in `setSpeed(int speed)` then `getSpeed()` will return the value that was actually written to the ESC.
+Returns the speed currently supplied by the user. If the user has previously supplied an out of range value in `setSpeed(int speed)` then `getSpeed()` will return the valid value that was actually used.
 
 **Example**
 ```arduino
-car.setSpeed(200);
+car.setSpeed(200); //a valid value
 int currentSpeed = car.getSpeed(); //currentSpeed == 200
 car.setSpeed(-5550); //an invalid value
-currentSpeed = car.getSpeed(); //currentSpeed == -200 or whatever the minimum allowed speed is
+currentSpeed = car.getSpeed(); //currentSpeed == -255 or whatever the minimum allowed speed is
 ```
 
 ### int getAngle()
-Returns the speed currently supplied to the steering Servo motor. If the user has previously supplied an out of range value in `setAngle(int degrees)` then `getAngle()` will return the value that was actually written to the Servo motor.
+Returns the speed currently supplied by the user. If the user has previously supplied an out of range value in `setAngle(int degrees)` then `getAngle()` will return the valid value that was actually used.
 
 **Example**
 ```arduino
-car.setAngle(-25);
+car.setAngle(-25); //a valid value
 int currentAngle = car.getAngle(); //currentSpeed == -25
 car.setAngle(300); //an invalid value
-currentAngle = car.getAngle(); //currentSpeed == 25 or whatever the maximum allowed speed is
+currentAngle = car.getAngle(); //currentSpeed == 90 or whatever the maximum degrees are
 ```
 
-### Sonar()
+### SR04()
 The constructor of a Sonar instance, representing programmatically an ultra sound sensor that measures distance. You have to _instantiate_ a Sonar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
 
 **Example**
