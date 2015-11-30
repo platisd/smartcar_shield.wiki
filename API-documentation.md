@@ -17,6 +17,13 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [void setAngle(int degrees)](#void-setangleint-degrees)
         * [int getSpeed()](#int-getspeed)
         * [int getAngle()](#int-getangle)
+        * [void stop()] (#void-stop)
+        * [void enableCruiseControl(float Kp, float Ki, float Kd, unsigned short frequency)]
+        * [void disableCruiseControl()]
+        * [void updateMotors()]
+        * [void go(int centimeters)]
+        * [void rotate(int degrees)]
+        * [void setMotorSpeed(int leftMotorSpeed, int rightMotorSpeed)]
     * [Sonar()](#sonar)
         * [void attach(int triggerPin, int echoPin)](#void-attachint-triggerpin-int-echopin)
         * [unsigned int getDistance()](#unsigned-int-getdistance)
@@ -89,6 +96,7 @@ Always use this function **first** in the `void setup()` in order to initialize 
 **Note:** Please **always** instantiate the sensors _before_ the Car!
 
 **Example**
+
 The Smartcar basic setup
 ```arduino
 Car car();
@@ -118,6 +126,7 @@ Set the speed that the motors will run. The variable `int speed`, is in reality 
 In both cases, the sign of the argument implies the direction that the car will move, with positive making the car move forward and negative, backward. Furthermore, if an out of range value is supplied, either too large or too small, it will be constrained to the maximum and minimum allowed values respectively. You can find the maximum and minimum allowed speed for both modes in [Car.cpp](https://github.com/platisd/smartcar-shield/blob/master/Car.cpp) and particularly the values `MAX_FRONT_RAW_SPEED`, `MAX_BACK_RAW_SPEED`, `MAX_BACK_CRUISE_SPEED` and `MAX_FRONT_CRUISE_SPEED`.
 
 **Example**
+
 If cruise control mode is OFF: Set the speed to 200, moving forward
 ```arduino
 car.setSpeed(200);
@@ -141,6 +150,7 @@ The vehicle will turn, using the speed that is already set, using `setSpeed`. If
 Unless the car is equipped with a servo motor that handles the steering, then it can only simulate the steering, by making the motors on one of its sides, run faster than the other. For example, turning 45 degrees left, means that the left side motors, run at half the set speed than their right side counterparts. In order for the car to turn 90 degrees to the right, the right side's motors are immobilized, while left side motors run at the specified speed. While on cruise control, the vehicle will try to simulate a differential axis while turning, by keeping the total combined rate of rotation of the two motors, stable. Keep this in mind, when you have attached just one encoder.
 
 **Example**
+
 Set the angle to 20 degrees to the left
 ```arduino
 car.setAngle(-20);
@@ -175,6 +185,19 @@ int currentAngle = car.getAngle(); //currentSpeed == -25
 car.setAngle(300); //an invalid value
 currentAngle = car.getAngle(); //currentSpeed == 90 or whatever the maximum degrees are
 ```
+
+### void enableCruiseControl(float Kp, float Ki, float Kd, unsigned short frequency)
+
+### void disableCruiseControl()
+
+### void updateMotors()
+
+### void go(int centimeters)
+
+### void rotate(int degrees)
+
+### void setMotorSpeed(int leftMotorSpeed, int rightMotorSpeed)
+
 
 ### SR04()
 The constructor of a Sonar instance, representing programmatically an ultra sound sensor that measures distance. You have to _instantiate_ a Sonar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
