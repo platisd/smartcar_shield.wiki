@@ -360,8 +360,8 @@ void loop() {
 }
 ```
 
-### void attach(unsigned short triggerPin, unsigned short echoPin)
-Always use this function **first** in the `void setup()` in order to initialize the HC-SR04 sensor and define the pins that it will be connected to, namely the echo pin and the trigger pin. Don't forget that you can attach many sensors as long as they are on different pins. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
+### void attach(uint8_t address)
+Always use this function **first** in the `void setup()` in order to initialize the SRF08 sensor and define its I2C address. If no address is provided, then the SRF08 default address (0x70) will be used instead.
 
 ```arduino
 #include <Wire.h>
