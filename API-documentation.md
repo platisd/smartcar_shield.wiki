@@ -54,7 +54,7 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [int getLatestHeading()](#int-getlatestheading)
 
 ## Dependencies
-In order to start using the library in your Arduino sketch, you have to include the Smartcar shield library and the Wire library (for the Gyroscope). You can achieve that in the *standard C/C++* way, by using the `#include` statements like this:
+In order to start using the library in your Arduino sketch, you have to include the Smartcar shield library and the Wire library (for the Gyroscope and the SRF08 sensor). You can achieve that in the *standard C/C++* way, by using the `#include` statements like this:
 
 ```arduino
 #include <Wire.h>
@@ -322,7 +322,7 @@ void setup(){
 ````
 
 ### unsigned int getDistance()
-Get the distance measured by the specific ultra sound sensor in centimeters. The maximum distance that the ultra sound sensor can reliably measure in real life conditions is set around 150 centimeters. The Autonomous-car does not care about distances over 70 centimeters so the maximum distance is set to that value. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error.
+Get the distance measured by the specific ultra sound sensor in centimeters. The default maximum distance the sensor can detect is set to 70 and is defined by the DEFAULT_MAX_US_DISTANCE in [SR04.cpp](https://github.com/platisd/smartcar-shield/blob/master/SR04.cpp). The HC-SR04 sensor, theoretically can detect distances up to 4 meters, however in practice, measurements over 120 centimeters become increasingly unreliable. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error.
 
 **Example**
 ```arduino
@@ -342,8 +342,59 @@ int reallyFilteredDistance = rearSonar.getMedianDistance(10); //get the median o
 ```
 
 ### SRF08()
-The constructor of an SRF08 instance, representing programmatically an SRF08 ultra sonic sensor that measures distance. You have to _instantiate_ an SRF08 in order to be able to read data from it. You should do this _before_ your `void setup()` function in order for the object variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on the I2C bus.
+The constructor of an SRF08 instance, representing programmatically an SRF08 ultra sonic sensor that measures distance. You have to _instantiate_ an SRF08 in order to be able to read data from it. You should do this _before_ your `void setup()` function in order for the object variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on the I2C bus. The SRF08 is generally better than the HC-SR04, however is more complex. Please refer to this [white paper](http://www.robot-electronics.co.uk/htm/srf08tech.html) if questions regarding the usage arise.
 
+**Example**
+```arduino
+#include <Wire.h>
+#include <Smartcar.h>
+
+SRF08 frontSensor;
+
+void setup() {
+ // put your setup code here, to run once:
+}
+
+void loop() {
+// put your main code here, to run repeatedly:
+}
+```
+
+### void attach(unsigned short triggerPin, unsigned short echoPin)
+Always use this function **first** in the `void setup()` in order to initialize the HC-SR04 sensor and define the pins that it will be connected to, namely the echo pin and the trigger pin. Don't forget that you can attach many sensors as long as they are on different pins. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
+
+```arduino
+#include <Wire.h>
+#include <Smartcar.h>
+
+SR04 rearSonar;
+const int TRIG_PIN = 38; //sensor's trig pin
+const int ECHO_PIN = 39; //sensor's echo pin
+
+void setup(){
+    rearSonar.attach(TRIG_PIN, ECHO_PIN);
+}
+````
+
+### unsigned int getDistance()
+Get the distance measured by the specific ultra sound sensor in centimeters. The maximum distance that the ultra sound sensor can reliably measure in real life conditions is set around 150 centimeters. The Autonomous-car does not care about distances over 70 centimeters so the maximum distance is set to that value. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error.
+
+**Example**
+```arduino
+int rearDistance = rearSonar.getDistance();
+```
+
+### unsigned int getMedianDistance(short iterations)
+Get the _median_ distance of the last **5** measurements by the specific sensor, in centimeters. Expect a small delay, between the measurements, of approximately 20 milliseconds when using this method. This is a simple and handy filter for the ultra sound sensor measurements.
+
+**Note:** Optionally, you can provide an argument to the method in order to manually set the amount of measurements that will be conducted and from which, the median measurement will be returned. 
+
+**Example**
+```arduino
+int rearDistance = rearSonar.getMedianDistance(); //get the median of the last 5 measurements
+
+int reallyFilteredDistance = rearSonar.getMedianDistance(10); //get the median of the last 3 measurements
+```
 
 ### Sharp_IR()
 The constructor of a Sharp_IR instance, representing programmatically an SHARP (GP2D120) infrared sensor that measures distance. You have to _instantiate_ a Sharp_IR in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different _analog_ pins.
