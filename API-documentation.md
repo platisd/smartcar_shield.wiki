@@ -398,7 +398,10 @@ int reallyFilteredDistance = rearSonar.getMedianDistance(10); //get the median o
 By default, the SRF08 sensor measurements last 70 milliseconds. If you need to measure distances faster then you need to set a default gain, range and ping delay manually, during `setup()`. You can find more information about this [here](http://www.robot-electronics.co.uk/htm/srf08tech.html). The higher the gain, the faster the measurements can be performed. The allowed range for gain values is from 0 to 31. Some **empirical** useful range, gain and ping delay combinations:
 
 > **Settings:** Gain: 0x1F Range: 0x07 Delay: 6 
+
 > **Results:** Maximum range: 34 centimeters - Measurements every 6 milliseconds (this is the fastest frequency)
+
+
 ### void setRange(uint8_t rangeValue)
 By default, the SRF08 sensor measurements last 70 milliseconds. If you need to measure distances faster then you need to set a default gain and range manually, during `setup()`. 
 
