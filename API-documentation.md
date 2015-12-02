@@ -361,23 +361,21 @@ void loop() {
 ```
 
 ### void attach(uint8_t address)
-Always use this function **first** in the `void setup()` in order to initialize the SRF08 sensor and define its I2C address. If no address is provided, then the SRF08 default address (0x70) will be used instead.
+Always use this function **first** in the `void setup()` in order to initialize the SRF08 sensor and define its I2C address. If no address is provided, then the SRF08 default address (0x70 or 112) will be used instead. If you are planning to use more than one SRF08 ultrasonic sensor, you have to assign them different addresses. In case you do not know which is the I2C address of a particular SRF08 sensor, run the [I2C scanner](http://gammon.com.au/forum/?id=10896&reply=6#reply6) sketch, by Nick Gammon.
 
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
 
-SR04 rearSonar;
-const int TRIG_PIN = 38; //sensor's trig pin
-const int ECHO_PIN = 39; //sensor's echo pin
+SRF08 frontSensor;
 
-void setup(){
-    rearSonar.attach(TRIG_PIN, ECHO_PIN);
+void setup() {
+  frontSensor.attach(0x73); //attach the srf08 sensor with the address 0x73 (or 115)
 }
 ````
 
 ### unsigned int getDistance()
-Get the distance measured by the specific ultra sound sensor in centimeters. The maximum distance that the ultra sound sensor can reliably measure in real life conditions is set around 150 centimeters. The Autonomous-car does not care about distances over 70 centimeters so the maximum distance is set to that value. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error.
+Get the distance measured by the specific ultra sound sensor in centimeters. The maximum distance that the ultra sound sensor can reliably measure in real life conditions is set around 200 centimeters. The sensor's default range is able to measure such distances.
 
 **Example**
 ```arduino
@@ -385,7 +383,7 @@ int rearDistance = rearSonar.getDistance();
 ```
 
 ### unsigned int getMedianDistance(short iterations)
-Get the _median_ distance of the last **5** measurements by the specific sensor, in centimeters. Expect a small delay, between the measurements, of approximately 20 milliseconds when using this method. This is a simple and handy filter for the ultra sound sensor measurements.
+Get the _median_ distance of the last **5** measurements by the specific sensor, in centimeters. Expect a small delay, between the measurements, of approximately 70 milliseconds (by default, unless manually changed using the appropriate commands) when using this method. This is a simple and handy filter for the ultra sound sensor measurements.
 
 **Note:** Optionally, you can provide an argument to the method in order to manually set the amount of measurements that will be conducted and from which, the median measurement will be returned. 
 
@@ -395,6 +393,14 @@ int rearDistance = rearSonar.getMedianDistance(); //get the median of the last 5
 
 int reallyFilteredDistance = rearSonar.getMedianDistance(10); //get the median of the last 3 measurements
 ```
+
+### void setGain(uint8_t gainValue)
+
+### void setRange(uint8_t rangeValue)
+
+### void setPingDelay(uint8_t milliseconds)
+
+### void changeAddress(uint8_t newAddress)
 
 ### Sharp_IR()
 The constructor of a Sharp_IR instance, representing programmatically an SHARP (GP2D120) infrared sensor that measures distance. You have to _instantiate_ a Sharp_IR in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different _analog_ pins.
