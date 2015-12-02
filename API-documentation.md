@@ -213,7 +213,7 @@ car.enableCruiseControl(2.0,0,5.0,60);
 ```
 
 ### void disableCruiseControl()
-Disables the cruise control mode and puts the car back into the normal mode.
+Disables the cruise control mode and puts the car back into the normal mode, where you can provide a speed directly to the motors. Be aware, that after exiting cruise control mode, the motors will keep spinning at the same speed and direction they used to in the previous mode.
 
 **Example**
 ```arduino
@@ -221,7 +221,7 @@ car.disableCruiseControl();
 ```
 
 ### void updateMotors()
-Updates the PID controller. If you want to use cruise control, then this **must** be in the main `loop`. If the vehicle is not in cruise control mode, this method will have no effect.
+Allows the car to maintain a stable speed by updating the PID controller. If you want to use cruise control, then this **must** be in the main `loop`. If the vehicle is not in cruise control mode, this method will have no effect.
 
 **Example**
 ```arduino
@@ -233,7 +233,7 @@ void loop(){
 ### void go(int centimeters)
 Allows the vehicle to travel the specified distance in centimeters. The sign of the value, implies the direction, with positive values causing the car to drive forward for the specified distance and the negative ones, backward.
 
-**Note:** In order to use this method, you must have used at least one encoder in the `Car::begin` function.
+**Note:** In order to use this method, you must have used at least one encoder in the `Car::begin` function. If you haven't, this method will have no effect.
 
 **Example**
 
@@ -249,8 +249,8 @@ car.go(-50);
 ### void rotate(int degrees)
 Allows the vehicle to rotate around its axis according to the specified degrees. The sign of the value, implies the direction, with positive values causing the car to rotate clockwise and the negative values, counter clockwise. The car rotates by having the motors on one side spinning and the other side immobilized.
 
-**Note:** In order to use this method, you must have used a gyroscope in the `Car::begin` function.
-**Note:** Do not expect absolute accuracy using this method. Apart of the gyroscope's hardware limitations, even if the car stops spinning the wheels when it has reached the desired degree, due to inertia there can be some drift.
+**Note:** In order to use this method, you must have used a gyroscope in the `Car::begin` function.  If you haven't, this method will have no effect.
+**Note:** Do not expect absolute accuracy using this method. Apart of the gyroscope's hardware limitations, even if the car stops spinning the wheels when it has reached the desired degree, due to inertia there can be some drift. You could always try and improve the accuracy of rotation, using code.
 
 **Example**
 
@@ -263,7 +263,7 @@ Drive 60 degrees counter clockwise
 car.rotate(-60);
 ```
 ### void setMotorSpeed(int leftMotorSpeed, int rightMotorSpeed)
-Use this method to manually control the speed of each side. Use this method if you want to drive the vehicle in a customized manner. The first argument is intended for the left motor and the second argument controls the right motor. The range of the values is the same as with `setSpeed` when not in the cruise control mode. The sign of the values implies direction, where positive stands for forward and negative for backward.
+Use this method to manually control the speed on each side of the car. Use this method if you want to drive the vehicle in a totally customized manner. The first argument is intended for the left motor and the second argument controls the right motor. The range of the values is the same as with `setSpeed` when not in the cruise control mode. The sign of the values implies direction, where positive stands for forward and negative for backward.
 
 **Note:** This won't work while cruise control is enabled.
 
@@ -282,17 +282,22 @@ Rotating fast around its axis, counter clockwise, spinning wheels on both sides.
 car.setMotorSpeed(-200,200);
 ```
 
-### SR04()
-The constructor of a Sonar instance, representing programmatically an ultra sound sensor that measures distance. You have to _instantiate_ a Sonar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
+### SR04(unsigned int maxDistance)
+The constructor of an SR04 instance, representing programmatically an HC-SR04 ultra sound sensor that measures distance. You have to _instantiate_ an SR04 in order to be able to read data from it. You should do this _before_ your `void setup()` function in order for the object variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
+
+**Note:** Optionally, you can provide an argument which will set the maximum distance the sensor will measure. The default value is set to 70 and is defined by the DEFAULT_MAX_US_DISTANCE in [SR04.cpp](https://github.com/platisd/smartcar-shield/blob/master/SR04.cpp). The HC-SR04 sensor, theoretically can detect distances up to 4 meters, however practically measurements over 120 centimeters become increasingly unreliable.
+
+**Note:** In order to ensure compatibility with the previous iterations of this library, you can use the alias `Sonar` instead of SR04 if you wish, however it is not guaranteed that this convention will remain in the long run.
 
 **Example**
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
 #include <Wire.h>
+#include <Smartcar.h>
 
-Sonar rearSonar;
-    
+SR04 rearSonar;
+//It's the same as: Sonar rearSonar;
+
+
 void setup(){
 /* put your setup code here to run once */
 }
@@ -301,13 +306,13 @@ void loop(){
 }
 ```
 ### void attach(unsigned short triggerPin, unsigned short echoPin)
-Always use this function **first** in the `void setup()` in order to initialize the Sonar and define the pins that it will be connected to, namely the echo pin and the trigger pin. Don't forget that you can attach many sensors as long as they are on different pins. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
+Always use this function **first** in the `void setup()` in order to initialize the HC-SR04 sensor and define the pins that it will be connected to, namely the echo pin and the trigger pin. Don't forget that you can attach many sensors as long as they are on different pins. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
 
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
 #include <Wire.h>
-Sonar rearSonar;
+#include <Smartcar.h>
+
+SR04 rearSonar;
 const int TRIG_PIN = 38; //sensor's trig pin
 const int ECHO_PIN = 39; //sensor's echo pin
 
@@ -324,21 +329,21 @@ Get the distance measured by the specific ultra sound sensor in centimeters. The
 int rearDistance = rearSonar.getDistance();
 ```
 
-### unsigned int getMedianDistance()
-Get the median distance of the last **5** measurements by the specific ultra sound sensor, in centimeters. The most distance that the ultra sound sensor can reliably measure in real life conditions is around 150 centimeters. The Autonomous-car does not care about distances over 70 centimeters so the maximum distance is set to that value. Expect a delay, between the measurements, of approximately 150 milliseconds when using this method. This is a simple and handy filter for the ultra sound sensor measurements.
+### unsigned int getMedianDistance(short iterations)
+Get the _median_ distance of the last **5** measurements by the specific sensor, in centimeters. Expect a small delay, between the measurements, of approximately 20 milliseconds when using this method. This is a simple and handy filter for the ultra sound sensor measurements.
+
+**Note:** Optionally, you can provide an argument to the method in order to manually set the amount of measurements that will be conducted and from which, the median measurement will be returned. 
 
 **Example**
 ```arduino
 int rearDistance = rearSonar.getMedianDistance(); //get the median of the last 5 measurements
+
+int reallyFilteredDistance = rearSonar.getMedianDistance(10); //get the median of the last 3 measurements
 ```
 
-### unsigned int getMedianDistance(int iterations)
-Get the median distance of the last `iterations` measurements by the specific ultra sound sensor, in centimeters. The most distance that the ultra sound sensor can reliably measure in real life conditions is around 150 centimeters. The Autonomous-car does not care about distances over 70 centimeters so the maximum measurable distance is set to that value. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Expect a delay, between the measurements, of approximately 29 milliseconds _for every iteration_ when using this method. This is a simple, flexible and handy filter for the ultra sound sensor measurements.
+### SRF08()
+The constructor of an SRF08 instance, representing programmatically an SRF08 ultra sonic sensor that measures distance. You have to _instantiate_ an SRF08 in order to be able to read data from it. You should do this _before_ your `void setup()` function in order for the object variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on the I2C bus.
 
-**Example**
-```arduino
-int rearDistance = rearSonar.getMedianDistance(3); //get the median of the last 3 measurements
-```
 
 ### Sharp_IR()
 The constructor of a Sharp_IR instance, representing programmatically an SHARP (GP2D120) infrared sensor that measures distance. You have to _instantiate_ a Sharp_IR in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different _analog_ pins.
