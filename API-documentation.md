@@ -165,11 +165,11 @@ car.setAngle(0);
 ```
 
 ### int getSpeed()
-Returns the speed currently supplied by the user. If the user has previously supplied an out of range value in `setSpeed(int speed)` then `getSpeed()` will return the valid value that was actually used.
+During cruise control mode, it returns the actual ground speed of the vehicle, which is not necessarily the same as the one supplied by the user. Otherwise, it returns the speed (PWM frequency value) supplied by the user. If the user has previously supplied an out of range value in `setSpeed(int speed)` then `getSpeed()` will return the valid value that was actually used.
 
 **Example**
 ```arduino
-car.setSpeed(200); //a valid value
+car.setSpeed(200); //a valid PWM value
 int currentSpeed = car.getSpeed(); //currentSpeed == 200
 car.setSpeed(-5550); //an invalid value
 currentSpeed = car.getSpeed(); //currentSpeed == -255 or whatever the minimum allowed speed is
