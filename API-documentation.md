@@ -687,7 +687,7 @@ void loop(){
 ```
 
 ### Gyroscope(int offset)
-The constructor of a Gyroscope instance, representing programmatically a gyroscope, a sensor that measures angular velocity in X,Y,Z axis and thus an approximation of angular displacement. To put it simply, you can use a gyroscope to determine how much you have rotated. You have to _instantiate_ an Gyroscope in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. As an argument, you should provide the gyroscope's offset, which is the average raw value it returns when being still. This value is different for each gyroscope. If no argument is passed the _default_ will be applied, which is set by the Gyroscope::DEFAULT_GYRO_OFFSET constant in [Gyroscope.cpp](https://github.com/platisd/smartcar-shield/blob/master/Odometer.cpp). You should probably determine your own value, using the `calibrate` function and then supplying it as an argument in the above constructor. If the gyroscope has not been calibrated with an appropriate value, then you will notice its output being unstable and decreasing rapidly, despite it not being moved.
+The constructor of a Gyroscope instance, representing programmatically a gyroscope, a sensor that measures angular velocity in X,Y,Z axis and thus an approximation of angular displacement. To put it simply, you can use a gyroscope to determine how much you have rotated. You have to _instantiate_ an Gyroscope in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. As an argument, you should provide the gyroscope's offset, which is the average raw value it returns when being still. This value is different for each gyroscope. If no argument is passed the _default_ will be applied, which is set by the Gyroscope::DEFAULT_GYRO_OFFSET constant in [Gyroscope.cpp](https://github.com/platisd/smartcar-shield/blob/master/Gyroscope.cpp). You should probably determine your own value, using the `calibrate` function and then supplying it as an argument in the above constructor. If the gyroscope has not been calibrated with an appropriate value, then you will notice its output being unstable and decreasing rapidly, despite it not being moved.
 
 **IMPORTANT**
 * **You can only instantiate the gyroscope once**.
@@ -709,23 +709,23 @@ void loop(){
 ```
 
 ### void attach()
-Always use this function in order to initialize the gyroscope and establish the connection to it. Don't forget that you can attach attach just _one_ gyroscope and that only on the appropriate pins. Keep in mind that you do not necessarily have to do this during `setup()`. Finally, it is advised that you give it some time to set up the connection and get ready, with a delay of around 1.5 seconds.
+Always use this function in order to initialize the gyroscope and establish the connection to it. Don't forget that you can attach attach just _one_ gyroscope and that only on the appropriate pins. Keep in mind that you do not necessarily have to do this during `setup()`. Finally, it is advised (but not necessary) that you give it some time to set up the connection and get ready, with a delay of around 1.5 seconds.
 
 **Example**
-
 ```arduino
-gyro.attach(); //initializes the gyroscope
-delay(1500); //wait for it to get ready
+void setup() {
+   gyro.attach(); //initializes the gyroscope
+   delay(1500); //wait for it to get ready
+}
 ```
 
-### void begin()
-Initiate a measurement by the Gyroscope. Call this function _every_ time you want to _start_ measuring the angular displacement (rotation) of the Autonomous-car. Remember that you *always* have to first `attach()` the Gyroscope before you start measuring. Generally you should avoid measuring angular displacement over long periods of time, due to errors accumulating in the result, so it is advised to `begin()` every time you want to initiate a measurement.
+### void begin(unsigned short samplingPeriod)
+Initiate a measurement by the Gyroscope. It is suggested to call this function _every_ time you want to _start_ measuring the angular displacement (rotation) of the smartcar. Remember that you *always* have to first `attach()` the Gyroscope before you start measuring. Generally you should avoid measuring angular displacement over long periods of time, due to errors accumulating in the result, so it is advised (but not necessary) to `begin()` every time you want to initiate a measurement. As an argument, you should provide the sampling period in milliseconds, in other words how often will the gyroscope readings be updated. If you do not know what you are doing, you should leave the argument empty, which will set the sampling period to a default number, that is specified in the Gyroscope::DEFAULT_GYRO_SAMPLING constant, found in [Gyroscope.cpp](https://github.com/platisd/smartcar-shield/blob/master/Gyroscope.cpp).
 
 **Example**
 
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
+#include <Smartcar.h>
 #include <Wire.h>
 
 Gyroscope gyro;
@@ -734,6 +734,7 @@ void setup() {
    gyro.attach(); //initializes the gyroscope
    delay(1500); //wait for it to get ready
    gyro.begin(); //start measuring angular displacement NOW
+   //gyro.begin(60); //start measuring angular displacement with a sampling period of 60 milliseconds
 }
 
 void loop() {
@@ -742,13 +743,12 @@ void loop() {
 ```
 
 ### void update()
-**Always** have this function preferably in your main `loop()` or happening frequently, in order to get the latest measurements from the gyroscope.
+**Always** have this function preferably in your main `loop()` or being accessed as frequently as possible, in order to get the latest measurements from the gyroscope.
 
 **Example**
 
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
+#include <Smartcar.h>
 #include <Wire.h>
 
 Gyroscope gyro;
@@ -765,14 +765,11 @@ void loop() {
 ```
 
 ### int getAngularDisplacement()
-Get the current angular displacement, in degrees, since the beginning of the measurement. Negative values indicate counter clockwise rotation while positive clockwise. If you have different set up (orientation of gyroscope or different gyroscope model) you will have to adapt accordingly. This method will measure the angular displacement (rotation) since the last `begin()`. If `begin()` has been omitted, you will be receiving `0` as result, regardless of rotation. Keep in mind that the longer time has passed since the last `begin()` the less the accurate the results will be, due to error accumulation. Use `begin()` as often as you must in order to minimize the drift caused from errors. **Always** remember to use `update()` in your main loop along with this method.
-
+Get the current angular displacement, in degrees, since the beginning of the measurement. Negative values indicate counter clockwise rotation while positive clockwise. If you have different set up (orientation of gyroscope) you will have to adapt accordingly. This method will measure the angular displacement (rotation) since the last `begin()`. If `begin()` has been omitted, you will be receiving `0` as result, regardless of rotation. Keep in mind that the longer time has passed since the last `begin()` the less the accurate the results will be, due to error accumulation. Use `begin()` as often as you must in order to minimize the drift caused from errors. **Always** remember to use `update()` in your main loop along with this method.
 
 **Example**
-
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
+#include <Smartcar.h>
 #include <Wire.h>
 
 Gyroscope gyro;
@@ -787,33 +784,6 @@ void setup() {
 void loop() {
    gyro.update();
    Serial.println(gyro.getAngularDisplacement());
-}
-```
-
-### void stop()
-Always use this method when you are done with a series of measurements, in order to free system resources. After you have used `stop()`, you need to use `begin()` in order to initiate a new measurement.
-
-**Example**
-
-```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
-#include <Wire.h>
-
-Gyroscope gyro;
-
-void setup() {
-    Serial.begin(9600);
-    gyro.attach(); //initializes the gyroscope
-    delay(1500); //wait for it to get ready
-    gyro.begin(); //start measuring angular displacement NOW
-}
-
-void loop() {
-    delay(20);
-    gyro.update();
-    Serial.println(gyro.getAngularDisplacement()); //print angular displacement since begin() after approximately 20 milliseconds
-    gyro.stop();
-    Serial.println(gyro.getAngularDisplacement()); //will print 0 as will the first print out on the next loop
+   delay(30);
 }
 ```
