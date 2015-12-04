@@ -687,17 +687,15 @@ void loop(){
 ```
 
 ### Gyroscope(int offset)
-The constructor of a Gyroscope instance, representing programmatically a gyroscope, a sensor that measures angular velocity in X,Y,Z axis and thus an approximation of angular displacement. To put it simply, you can use a gyroscope to determine how much you have rotated. You have to _instantiate_ an Gyroscope in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. As an argument, you should provide the gyroscope's offset, which is the average raw value it returns when being still. This value is different for each gyroscope and the default one is set by the Gyroscope::DEFAULT_GYRO_OFFSET constant in [Gyroscope.cpp](https://github.com/platisd/smartcar-shield/blob/master/Odometer.cpp). You should probably determine your own value, using the `calibrate` function and then supplying it as an argument in the above constructor.
+The constructor of a Gyroscope instance, representing programmatically a gyroscope, a sensor that measures angular velocity in X,Y,Z axis and thus an approximation of angular displacement. To put it simply, you can use a gyroscope to determine how much you have rotated. You have to _instantiate_ an Gyroscope in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. As an argument, you should provide the gyroscope's offset, which is the average raw value it returns when being still. This value is different for each gyroscope. If no argument is passed the _default_ will be applied, which is set by the Gyroscope::DEFAULT_GYRO_OFFSET constant in [Gyroscope.cpp](https://github.com/platisd/smartcar-shield/blob/master/Odometer.cpp). You should probably determine your own value, using the `calibrate` function and then supplying it as an argument in the above constructor. If the gyroscope has not been calibrated with an appropriate value, then you will notice its output being unstable and decreasing rapidly, despite it not being moved.
 
 **IMPORTANT**
 * **You can only instantiate the gyroscope once**.
 * Connect the gyroscope **only** only to SDA and SCL pins! Find out which those are for your board [here](http://arduino.cc/en/reference/wire).
 
 **Example**
-
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
+#include <Smartcar.h>
 #include <Wire.h>
 
 Gyroscope gyro;
@@ -817,93 +815,5 @@ void loop() {
     Serial.println(gyro.getAngularDisplacement()); //print angular displacement since begin() after approximately 20 milliseconds
     gyro.stop();
     Serial.println(gyro.getAngularDisplacement()); //will print 0 as will the first print out on the next loop
-}
-```
-
-### Razorboard()
-The constructor of a Razorboard that programmatically represents the [Razor 9DOF IMU](https://www.sparkfun.com/products/10736) by Sparkfun. The Razorboard should be running the latest version of Attitude and Heading Reference System, found [here](https://github.com/ptrbrtz/razor-9dof-ahrs). The Razorboard is used to specify the displacement from the North as a compass in order to define how much the car's heading has changed. Due to the placement of the Razorboard on Team Pegasus' vehicle, API components to get the current **yaw** have been devised, which can be very easily modified to get other axis as well. Additionally, the user can get direct access to the Razorboard's output. You have to _instantiate_ an Razorboard, in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
-
-**Example**
-
-```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
-#include <Wire.h>
-
-Razorboard razor;
-
-void setup(){
-/* put your setup code here to run once */
-}
-void loop(){
-/* your main loop code here to run repeatedly */
-}
-```
-
-### void attach(HardwareSerial *razorSerial)
-Attach the Razorboard's output to a Serial port on your Arduino. RX from the Razorboard goes to the TX on the Arduino and vice versa. Note that you have to pass _the reference_ to the Serial port you want to utilize, not its value. This method could be very easily modified to accept SoftwareSerial connections instead. You should **always** do this in your `setup()` function, before reading data from the Razorboard.
-
-**Example**
-
-```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
-#include <Wire.h>
-
-Razorboard razor;
-
-void setup(){
-  razor.attach(&Serial2); //attaching the Razorboard to the Serial2 port of Arduino Mega
-}
-void loop(){
-/* your main loop code here to run repeatedly */
-}
-```
-
-### boolean available()
-Returns a [boolean](http://www.arduino.cc/en/Reference/BooleanVariables) depending on whether there is incoming data from the Razorboard. It is used the same way as the [standard](http://www.arduino.cc/en/Serial/Available) Arduino `Serial.available()`. It can be used in order to determine _fast_ whether there is an incoming String from the Razorboard.
-
-**Example**
-```arduino
-if (razor.available()){
-//read razorboard's input
-}
-```
-
-### String readLine()
-Returns a string with the first line that is in the incoming buffer, from the Razorboard. This method keeps reading from the buffer until a new line character (\n) is detected and returns everything until then, _without_ the new line character. Note that it will not return the most recent line supplied by the Razorboard, but the "oldest" one which can be found in the buffer. The `readLine()` method will return the first (oldest) line found in the buffer, if there is one, otherwise it will return the string `error`. Therefore it is safe to use without `available()`.
-
-**Example**
-```arduino
-String razorInput = razor.readLine(); //will return the first (oldest) incoming line from the buffer, if there is one
-```
-
-### String readLastLine()
-Returns a string with the last (most recent) line that is currently in the incoming buffer, disregarding the previous ones. Works similarly to the `readLine()` with the difference that it will read the most recent incoming line coming from the Razorboard, disregarding the rest, which can be particularly useful in some occasions. This method will return `error` if nothing is incoming, therefore it is safe to use without `available()`.
-
-**Example**
-```arduino
-String lastRazorInput = razor.readLastLine(); //will return the latest incoming line from the buffer, if there is one
-```
-
-### int getHeading()
-Parses the _first_ incoming line found in the buffer in order to return the displacement from the North, in the Yaw axis. The output of this method ranges between -180 and 180, with 0 pointing to the North. If there is no incoming line, then `-1000` is returned, therefore it is safe to use without `available()`. Keep in mind that this is not necessarily the most recent heading detected by the Razorboard, but rather the first (oldest) one found in the Serial buffer.
-
-**Example**
-```arduino
-int heading = razor.getHeading();
-if (heading == -1000){
-//error, no input detected
-}
-```
-
-### int getLatestHeading()
-Parses the _last_ incoming line found in the buffer in order to return the _current_ displacement from the North, in the Yaw axis. The output of this method ranges between -180 and 180, with 0 pointing to the North. If there is no incoming line, then `-1000` is returned, therefore it is safe to use without `available()`. This method will return the most recent heading measured by the Razorboard and disregard any previous readings, which can be useful in many occasions. If there is no incoming line, then `-1000` is returned, therefore it is safe to use without `available()`.
-
-**Example**
-```arduino
-int latestHeading = razor.getLatestHeading();
-if (latestHeading == -1000){
-//error, no input detected
 }
 ```
