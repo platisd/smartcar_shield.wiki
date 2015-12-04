@@ -461,24 +461,41 @@ frontSensor.setPingDelay(6); //measurements last 6 milliseconds, this is probabl
 Use this method in order to change the address of an SRF08 sensor. This way, you can use more than one at a time, all of them connected to the I2C port. To make sure that everything works as it should, please have one sensor connected at a time, when you run this method. In order to change a sensor's address, you will have to know its current address and use `attach` in the beginning as usual. Then, use this method, to provide a new address for the sensor. The allowed range of addresses is from 112 to 127. After changing the sensor's address, you can continue working with it (the object's address is also updated), however after rebooting the Arduino, you will not be able to `attach` it anymore, as it will have the new address and `attach` will not work, as it will still be using the old address.
 
 ```arduino
-
 void setup(){
   frontSensor.attach(115); //attach the sensor using the old address
   frontSensor.changeAddress(113); //change its address to 113
 }
 ```
 
-### Sharp_IR()
-The constructor of a Sharp_IR instance, representing programmatically an SHARP (GP2D120) infrared sensor that measures distance. You have to _instantiate_ a Sharp_IR in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different _analog_ pins.
-
-**Example**
+### unsigned int getLightReading()
+The SRF08 sensor, comes equipped with a light intensity sensor which returns an integer that represents how bright is the detected light. In complete darkness, the sensor returns a value of minimum 2-3 and at a very bright environment, the biggest value it can return is 248. Its readings are not particularly stable, however it can be used in occasions where the light intensity is used in order to calibrate components that are sensitive to light, such as infrared sensors or cameras.
 
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
+int lightIntensity = frontSensor.getLightReading();
+```
+
+### GP2D120()
+GP2D120 (or GP2Y0A41SK0F) is a SHARP infrared sensor, that is able to measure distances between 5 and 25 centimeters. 
+
+### GP2Y0A02()
+GP2Y0A02 is a SHARP infrared sensor, that is able to measure distances between 25 and 120 centimeters.
+
+### GP2Y0A21()
+GP2Y0A21 is a SHARP infrared sensor, that is able to measure distances between 12 and 78 centimeters.
+
+All of the SHARP infrared sensors, are used the same way, with the only difference being their constructors. The constructor of a SHARP infrared instance, represents programmatically one of the above SHARP infrared sensors that measures distance. You have to _instantiate_ a SHARP infrared sensor in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different _analog_ pins.
+
+**Note:** In order to ensure compatibility with the previous iterations of this library, you can also use the alias `Sharp_IR` instead of GP2D120 if you wish, however it is not guaranteed that this convention will remain in the long run.
+
+**Example**
+```arduino
+#include <Smartcar.h>
 #include <Wire.h>
 
-Sharp_IR frontIR;
+GP2Y0A21 frontIR; //instantiate a GP2Y0A21 sensor
+GP2Y0A02 backIR; //instantiate a GP2Y0A02 sensor
+GP2D120 sideIR; //instantiate a GP2D120 sensor
+//Sharp_IR sideIR; this is equivalent to instantiating a GP2D120 sensor
 
 void setup(){
 /* put your setup code here to run once */
@@ -489,16 +506,15 @@ void loop(){
 ```
 
 ### void attach(unsigned short IR_pin)
-Always use this function **first** in the `void setup()` in order to initialize the Sharp_IR and define the _analog_ pin that it will be connected to. Don't forget that you can attach many sensors as long as they are on different _analog_ pins. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
+Always use this function **first** in the `void setup()` in order to initialize the infrared sensor and define the _analog_ pin that it will be connected to. Don't forget that you can attach many sensors as long as they are on different _analog_ pins. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
 
 **Example**
 
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
+#include <Smartcar.h>
 #include <Wire.h>
 
-Sharp_IR frontIR;
+GP2Y0A21 frontIR;
 const int IR_pin = A5; //set analog pin 5 to receive infra red's data
 
 void setup(){
@@ -507,7 +523,13 @@ void setup(){
 ```
 
 ### unsigned int getDistance()
-Get the distance measured by the specific infra red sensor in centimeters. The maximum distance that the infra sound sensor (GP2D120) can reliably measure in real life conditions is set to 25 centimeters, while minimum at 4 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error.
+Get the distance measured by the specific infra red sensor in centimeters. The maximum and minimum distances that the sensor can measure, depends on its model. Particularly, the valid ranges of the supported sensors are:
+
+* **GP2D120** Minimum distance: 5 cm - Maximum distance: 25 cm
+* **GP2Y0A02** Minimum distance: 25 cm - Maximum distance: 120 cm
+* **GP2Y0A21** Minimum distance: 12 cm - Maximum distance: 78 cm
+
+If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Note that if an object is too close to the sensor, a bad (not representative of the actual distance) value will be returned instead, as due to hardware limitations there is no way for the sensor to tell the difference between objects standing too close to it and objects at a valid distance.
 
 **Example**
 
@@ -515,29 +537,24 @@ Get the distance measured by the specific infra red sensor in centimeters. The m
 int frontDistance = frontIR.getDistance();
 ```
 
-### unsigned int getMedianDistance()
-Get the median distance of the last **5** measurements by the specific infra red sensor, in centimeters. The maximum distance that the infra red sensor (GP2D120) can reliably measure in real life conditions is set to 25 centimeters, while minimum at 4 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Expect a delay, needed between the measurements, of approximately 75 milliseconds when using this method. This is a simple and handy filter for the infra red sensor measurements.
+### unsigned int getMedianDistance(short iterations)
+Get the median distance of the last **5** measurements by the specific infrared sensor, in centimeters. Expect a small delay, needed between each measurement, of approximately 15 milliseconds when using this method. This is a simple and handy filter for the infra red sensor measurements.
+
+**Note:** Optionally, you can provide an argument to the method in order to manually set the amount of measurements that will be conducted and from which, the median measurement will be returned. 
 
 **Example**
 
 ```arduino
 int frontDistance = frontIR.getMedianDistance(); //get the median of the last 5 measurements
-```
 
-### unsigned int getMedianDistance(int iterations)
-Get the median distance of the last `iterations` measurements by the specific infra red sensor, in centimeters. The maximum distance that the infra red sensor can reliably measure in real life conditions is set to 80 centimeters, while minimum at 20 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Expect a delay, between the measurements, of approximately 15 milliseconds _for every iteration_ when using this method. This is a simple and handy filter for the infra red sensor measurements.
-
-**Example**
-
-```arduino
-int frontDistance = frontIR.getMedianDistance(3); //get the median of the last 3 measurements
+int rearDistance = rearIR.getMedianDistance(10); //get the median of the last 10 measurements
 ```
 
 ### Odometer()
 The constructor of an Odometer instance, representing programmatically an odometer (speed encoder) sensor that measures motor revolutions and thus an approximation of the traveled distance. You have to _instantiate_ an Odometer in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
 
 **IMPORTANT**
-* **You can only instantiate the odometer once**. With limited _modifications_, the library can handle two (or more) encoders, if necessary.
+* **You can only instantiate up to two odometers**
 * Connect the odometer data line **only** to _interrupt pins_! Find out which those are for your board [here](http://arduino.cc/en/Reference/attachInterrupt).
 
 **Example**
