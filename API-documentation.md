@@ -361,7 +361,7 @@ void loop() {
 ```
 
 ### void attach(uint8_t address)
-Always use this function **first** in the `void setup()` in order to initialize the SRF08 sensor and define its I2C address. If no address is provided, then the SRF08 default address (0x70 or 112) will be used instead. If you are planning to use more than one SRF08 ultrasonic sensor, you have to assign them different addresses. In case you do not know which is the I2C address of a particular SRF08 sensor, run the [I2C scanner](http://gammon.com.au/forum/?id=10896&reply=6#reply6) sketch, by Nick Gammon.
+Always use this function **first** in the `void setup()` in order to initialize the SRF08 sensor and define its I2C address. If no address is provided, then the SRF08 default address (0x70 or 112) will be used instead. If you are planning to use more than one SRF08 ultrasonic sensor, you have to assign them different addresses. In case you do not know which is the I2C address of a particular SRF08 sensor, run the [I2C scanner](http://gammon.com.au/forum/?id=10896&reply=6#reply6) sketch, by Nick Gammon. Remember that you cannot use an SRF08 sensor, without attaching it first.
 
 ```arduino
 #include <Wire.h>
@@ -395,7 +395,7 @@ int reallyFilteredDistance = rearSonar.getMedianDistance(10); //get the median o
 ```
 
 ### void setGain(uint8_t gainValue)
-By default, the SRF08 sensor measurements last 70 milliseconds. If you need to measure distances faster then you need to set a default gain, range and ping delay manually, during `setup()`. You can find more information about this [here](http://www.robot-electronics.co.uk/htm/srf08tech.html). The higher the gain, the faster the measurements can be performed. The allowed range for gain values is from 0 to 31.  Some **empirical** range, gain and ping delay combinations are listed below. Please beware that these might not apply in your setting. Experiment and adapt accordingly.
+By default, the SRF08 sensor measurements last 70 milliseconds. If you need to measure distances faster then you need to set a default gain, range and ping delay manually, during `setup()`. You can find more information about this [here](http://www.robot-electronics.co.uk/htm/srf08tech.html). The allowed range for gain values is from 0 to 31. There is no rule about which combinations of values work for every range. Some **empirical** range, gain and ping delay combinations are listed below. Please beware that these might not apply in your setting. Experiment and adapt accordingly.
 
 > **Settings:** Gain: 31 Range: 7 Delay: 6 
 
@@ -409,15 +409,64 @@ By default, the SRF08 sensor measurements last 70 milliseconds. If you need to m
 
 >**Results:** Maximum range: 155 centimeters - Measurements every 15 milliseconds
 
+**Example**
 
+```arduino
+frontSensor.setGain(31);
+```
 
 ### void setRange(uint8_t rangeValue)
-By default, the SRF08 sensor measurements last 70 milliseconds. If you need to measure distances faster then you need to set a default gain and range manually, during `setup()`. 
+By default, the SRF08 sensor measurements last 70 milliseconds. If you need to measure distances faster then you need to set a default gain, range and ping delay manually, during `setup()`. You can find more information about this [here](http://www.robot-electronics.co.uk/htm/srf08tech.html). The maximum range the sensor can measure, is calculated by the following formula, for a result in centimeters: ``(rangeValue + 1) * 4.3``. Remember, that just setting the range, will not change the delay between the measurements or how fast the measurements can be initiated. If you need to do that, then you will have to set the rest of the values as well. There is no rule about which combinations of values work for every range. Some **empirical** range, gain and ping delay combinations are listed below. Please beware that these might not apply in your setting. Experiment and adapt accordingly.
 
+> **Settings:** Gain: 31 Range: 7 Delay: 6 
+
+> **Results:** Maximum range: 34 centimeters - Measurements every 6 milliseconds
+
+> **Settings:** Gain: 0 Range: 23 Delay: 11
+
+> > **Results:** Maximum range: 103 centimeters - Measurements every 11 milliseconds
+
+> **Settings:** Gain: 10 Range: 35 Delay: 15
+
+>**Results:** Maximum range: 155 centimeters - Measurements every 15 milliseconds
+
+**Example**
+
+```arduino
+frontSensor.setRange(23); //for maximum range of 103 centimeters
+```
 
 ### void setPingDelay(uint8_t milliseconds)
+By default, the SRF08 sensor measurements last 70 milliseconds. If you need to measure distances faster then you need to set a default gain, range and ping delay manually, during `setup()`. You can find more information about this [here](http://www.robot-electronics.co.uk/htm/srf08tech.html). Use this method to set the delay between the measurements. Remember, that just setting this delay, does not by itself mean that the sensor will be able to initiate measurements faster or have a shorter range. If you need to do that, then you will have to set the rest of the values as well. There is no rule about which combinations of values work for every range. Some **empirical** range, gain and ping delay combinations are listed below. Please beware that these might not apply in your setting. Experiment and adapt accordingly.
+
+> **Settings:** Gain: 31 Range: 7 Delay: 6 
+
+> **Results:** Maximum range: 34 centimeters - Measurements every 6 milliseconds
+
+> **Settings:** Gain: 0 Range: 23 Delay: 11
+
+> > **Results:** Maximum range: 103 centimeters - Measurements every 11 milliseconds
+
+> **Settings:** Gain: 10 Range: 35 Delay: 15
+
+>**Results:** Maximum range: 155 centimeters - Measurements every 15 milliseconds
+
+**Example**
+
+```arduino
+frontSensor.setPingDelay(6); //measurements last 6 milliseconds, this is probably the fastest it can get
+```
 
 ### void changeAddress(uint8_t newAddress)
+Use this method in order to change the address of an SRF08 sensor. This way, you can use more than one at a time, all of them connected to the I2C port. To make sure that everything works as it should, please have one sensor connected at a time, when you run this method. In order to change a sensor's address, you will have to know its current address and use `attach` in the beginning as usual. Then, use this method, to provide a new address for the sensor. The allowed range of addresses is from 112 to 127. After changing the sensor's address, you can continue working with it (the object's address is also updated), however after rebooting the Arduino, you will not be able to `attach` it anymore, as it will have the new address and `attach` will not work, as it will still be using the old address.
+
+```arduino
+
+void setup(){
+  frontSensor.attach(115); //attach the sensor using the old address
+  frontSensor.changeAddress(113); //change its address to 113
+}
+```
 
 ### Sharp_IR()
 The constructor of a Sharp_IR instance, representing programmatically an SHARP (GP2D120) infrared sensor that measures distance. You have to _instantiate_ a Sharp_IR in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different _analog_ pins.
