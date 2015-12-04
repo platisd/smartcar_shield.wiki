@@ -326,7 +326,23 @@ Get the distance measured by the specific ultra sound sensor in centimeters. The
 
 **Example**
 ```arduino
-int rearDistance = rearSonar.getDistance();
+#include <Wire.h>
+#include <Smartcar.h>
+
+SR04 rearSonar;
+const int TRIG_PIN = 38; //sensor's trig pin
+const int ECHO_PIN = 39; //sensor's echo pin
+
+void setup(){
+    Serial.begin(9600);
+    rearSonar.attach(TRIG_PIN, ECHO_PIN);
+
+}
+void loop(){
+    int distance = rearSonar.getDistance(); //get distance detected by rearSonar
+    Serial.println(distance); // print the traveled distance
+    delay(200); //run the above every 200 milliseconds
+}
 ```
 
 ### unsigned int getMedianDistance(short iterations)
@@ -379,7 +395,21 @@ Get the distance measured by the specific ultra sound sensor in centimeters. The
 
 **Example**
 ```arduino
-int rearDistance = rearSonar.getDistance();
+#include <Wire.h>
+#include <Smartcar.h>
+
+SRF08 frontSensor;
+
+void setup(){
+  Serial.begin(9600);
+  frontSensor.attach(116); //attach the srf08 sensor with the address 0x74 (or 116)
+
+}
+void loop(){
+    int distance = frontSensor.getDistance(); //get distance detected by frontSensor
+    Serial.println(distance); // print the traveled distance
+    delay(200); //run the above every 200 milliseconds
+}
 ```
 
 ### unsigned int getMedianDistance(short iterations)
@@ -416,7 +446,7 @@ frontSensor.setGain(31);
 ```
 
 ### void setRange(uint8_t rangeValue)
-By default, the SRF08 sensor measurements last 70 milliseconds. If you need to measure distances faster then you need to set a default gain, range and ping delay manually, during `setup()`. You can find more information about this [here](http://www.robot-electronics.co.uk/htm/srf08tech.html). The maximum range the sensor can measure, is calculated by the following formula, for a result in centimeters: ``(rangeValue + 1) * 4.3``. Remember, that just setting the range, will not change the delay between the measurements or how fast the measurements can be initiated. If you need to do that, then you will have to set the rest of the values as well. There is no rule about which combinations of values work for every range. Some **empirical** range, gain and ping delay combinations are listed below. Please beware that these might not apply in your setting. Experiment and adapt accordingly.
+By default, the SRF08 sensor measurements last 70 milliseconds. If you need to measure distances faster then you need to set a default gain, range and ping delay manually, during `setup()`. You can find more information about this [here](http://www.robot-electronics.co.uk/htm/srf08tech.html). The maximum range the sensor can measure, is calculated by the following formula, for a result in centimeters: `(rangeValue + 1) * 4.3`. Remember, that just setting the range, will not change the delay between the measurements or how fast the measurements can be initiated. If you need to do that, then you will have to set the rest of the values as well. There is no rule about which combinations of values work for every range. Some **empirical** range, gain and ping delay combinations are listed below. Please beware that these might not apply in your setting. Experiment and adapt accordingly.
 
 > **Settings:** Gain: 31 Range: 7 Delay: 6 
 
@@ -532,10 +562,24 @@ Get the distance measured by the specific infra red sensor in centimeters. The m
 If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Note that if an object is too close to the sensor, a bad (not representative of the actual distance) value will be returned instead, as due to hardware limitations there is no way for the sensor to tell the difference between objects standing too close to it and objects at a valid distance.
 
 **Example**
-
 ```arduino
-int frontDistance = frontIR.getDistance();
+#include <Wire.h>
+#include <Smartcar.h>
+
+GP2D120 sideIR;
+
+void setup(){
+  Serial.begin(9600);
+  sideIR.attach(A1); //attach the GP2D120 sensor to pin A1
+
+}
+void loop(){
+    int distance = sideIR.getDistance(); //get distance detected by sideIR
+    Serial.println(distance); // print the traveled distance
+    delay(200); //run the above every 200 milliseconds
+}
 ```
+
 
 ### unsigned int getMedianDistance(short iterations)
 Get the median distance of the last **5** measurements by the specific infrared sensor, in centimeters. Expect a small delay, needed between each measurement, of approximately 15 milliseconds when using this method. This is a simple and handy filter for the infra red sensor measurements.
@@ -550,8 +594,10 @@ int frontDistance = frontIR.getMedianDistance(); //get the median of the last 5 
 int rearDistance = rearIR.getMedianDistance(10); //get the median of the last 10 measurements
 ```
 
-### Odometer()
+### Odometer(unsigned int pulsesPerMeter)
 The constructor of an Odometer instance, representing programmatically an odometer (speed encoder) sensor that measures motor revolutions and thus an approximation of the traveled distance. You have to _instantiate_ an Odometer in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
+
+The constructor receives an argument defining how many pulses the encoder detects per traveled meter, in order for the sensor to be able to let you know, how much distance the vehicle has traveled. This greatly varies among the various settings, wheels and encoders, so if you do not want to use the default pulses per meter ratio, which is defined in [Odometer.cpp](https://github.com/platisd/smartcar-shield/blob/master/Odometer.cpp] and particularly the Odometer::DEFAULT_PULSES_PER_METER constant, then you should provide it as an argument. If you do not know how to find out that value for your own car, please refer to the [FAQ](FAQ).
 
 **IMPORTANT**
 * **You can only instantiate up to two odometers**
@@ -560,11 +606,11 @@ The constructor of an Odometer instance, representing programmatically an odomet
 **Example**
 
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
+#include <Smartcar.h>
 #include <Wire.h>
 
-Odometer encoder; //instantiate the odometer
+//instantiate two odometers that detect 150 pulses per meter
+Odometer encoderLeft(150), encoderRight(150);
 
 void setup(){
 /* put your setup code here to run once */
@@ -575,20 +621,20 @@ void loop(){
 ```
 
 ### int attach(unsigned short odometerPin)
-Always use this function in order to initialize the Odometer and define the _interrupt_ pin that it will be connected to. Don't forget that you can attach attach just _one_ odometer and that only on an *interrupt pin*. If the pin is not a valid, then the function will return `0` to indicate an error, otherwise if everything works as it returns `1`. Keep in mind that you do not necessarily have to do this during `setup()` and that that interrupt pin should not be used for other purposes as long the Odometer is attached. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that interrupt pins are almost always a small natural number.
+**Always** use this function in order to initialize the Odometer and define the _interrupt_ pin that it will be connected to. Don't forget that you can attach at most _two_ odometers and that only on *interrupt pins*. If the pin is not a valid, then the function will return `0` to indicate an error, otherwise if everything works as it returns `1`. Find out which are the (external) interrupt enabled pins on your board [here](https://www.arduino.cc/en/Reference/AttachInterrupt). Always use this method in the `setup()` once, before using other methods of the particular object. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that interrupt pins are almost always a small natural number.
 
 **Example**
 
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
+#include <Smartcar.h>
 #include <Wire.h>
 
 Odometer encoder;
-const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
+const int encoderPin = 2; //digital pin 2
 
 void setup(){
     encoder.attach(encoderPin);
+    //more code
 }
 void loop(){
 /* your main loop code here to run repeatedly */
@@ -596,17 +642,16 @@ void loop(){
 ```
 
 ### void begin()
-Initiate a measurement by the Odometer. Call this function _every_ time you want to start measuring the traveled distance of the Autonomous-car. Remember that you have to first `attach(unsigned short odometerPin)` the Odometer to a _valid_ interrupt pin before you start measuring. If the Odometer is not attached then this function will have no effect. Moreover, if _this_ function is omitted, then the measurement will begin from the last `attach(unsigned short odometerPin)`, so it is strongly suggested to use this function for clarity.
+Start measuring distances with the Odometer. Call this function every time you want to initiate the measurement of the traveled distance, may this be in the main `loop()` or more commonly in `setup()`. Remember that you have to first `attach(unsigned short odometerPin)` the Odometer to a _valid_ interrupt pin before you start measuring. If the Odometer is not attached then this function might have unpredictable results. If `begin()` has already been used in the sketch, then it will set the recorded distance back to 0.
 
 **Example**
 
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
+#include <Smartcar.h>
 #include <Wire.h>
 
 Odometer encoder;
-const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
+const int encoderPin = 3; //digital pin 3
 
 void setup(){
     encoder.attach(encoderPin);
@@ -618,17 +663,16 @@ void loop(){
 ```
 
 ### unsigned int getDistance()
-Get the current traveled distance, in centimeters, since the beginning of the measurement. In other words *since the _last_* `begin()`. If `begin()` has been omitted, then you will get the distance since the last `attach(int odometerPin)`, however this is not suggested for clarity reasons. If the Odometer is not attached *or* has been attached to an invalid (non-interrupt) pin, then this function will keep returning `0`. The traveled distance has been empirically determined for the Autonomous-car platform and is set to 0.5 pulses per centimeter. If you are using a different set up, please adjust the `PulsesToCentimeters` macro in [Odometer.cpp](https://github.com/platisd/AndroidCar/blob/master/Odometer.cpp)
+Get the currently traveled distance, in centimeters, since the beginning of the measurement. In other words *since the _last_* `begin()`. If the Odometer is not attached *or* has been attached to an invalid (non-interrupt) pin, then this function will keep returning `0`. The traveled distance is usually empirically determined, by measuring how many pulses the encoder records after traveling known distances and then coming up with a pulses per centimeter ratio. This, greatly varies among the various settings, wheels and encoders, so if you do not want to use the default pulses per meter ratio, which is defined in [Odometer.cpp](https://github.com/platisd/smartcar-shield/blob/master/Odometer.cpp] and particularly the Odometer::DEFAULT_PULSES_PER_METER constant, then you should provide it as an argument. If you do not know how to find out that value for your own car, please refer to the [FAQ](FAQ).
 
 **Example**
 
 ```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
+#include <Smartcar.h>
 #include <Wire.h>
 
 Odometer encoder;
-const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
+const int encoderPin = 18; //digital pin 18
 
 void setup(){
     Serial.begin(9600);
@@ -639,36 +683,6 @@ void loop(){
     int traveledDistance = encoder.getDistance(); //get distance traveled since begin() in setup()
     Serial.println(traveledDistance); // print the traveled distance
     delay(200); //run the above every 200 milliseconds
-}
-```
-
-### void detach()
-Use this function in order to detach an Odometer from its assigned (interrupt) pin. Call this method in order to free the odometer pin, so it's no longer used by the Odometer and can be possibly used for different purposes or different sensors. After detaching an Odometer, `getDistance()` will keep returning `0` and `begin()` will have no effect. If you want to reattach an odometer, just call the `attach(unsigned short odometerPin)` method again.
-
-**Example**
-
-```arduino
-#include <AndroidCar.h>
-#include <Servo.h>
-#include <Wire.h>
-
-Odometer encoder;
-const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
-
-void setup(){
-    Serial.begin(9600);
-    encoder.attach(encoderPin);
-    encoder.begin(); // begin measurement HERE
-    delay(10000); //wait for 10 seconds (while the car is traveling)
-    int traveledDistance = encoder.getDistance(); //get distance traveled since begin()
-    Serial.println(traveledDistance); //print the traveled distance
-    encoder.detach();
-    delay(5000); //wait for 5 seconds (while the car keeps traveling)
-    traveledDistance = encoder.getDistance(); // traveledDistance = 0 !
-    Serial.println(traveledDistance); //will print 0
-}
-void loop(){
-/* your main loop code here to run repeatedly */
 }
 ```
 
