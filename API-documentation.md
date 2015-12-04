@@ -686,8 +686,8 @@ void loop(){
 }
 ```
 
-### Gyroscope()
-The constructor of a Gyroscope instance, representing programmatically a gyroscope, a sensor that measures angular velocity in X,Y,Z axis and thus an approximation of angular displacement. To put it simply, you can use a gyroscope to determine how much you have rotated. You have to _instantiate_ an Gyroscope in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
+### Gyroscope(int offset)
+The constructor of a Gyroscope instance, representing programmatically a gyroscope, a sensor that measures angular velocity in X,Y,Z axis and thus an approximation of angular displacement. To put it simply, you can use a gyroscope to determine how much you have rotated. You have to _instantiate_ an Gyroscope in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. As an argument, you should provide the gyroscope's offset, which is the average raw value it returns when being still. This value is different for each gyroscope and the default one is set by the Gyroscope::DEFAULT_GYRO_OFFSET constant in [Gyroscope.cpp](https://github.com/platisd/smartcar-shield/blob/master/Odometer.cpp). You should probably determine your own value, using the `calibrate` function and then supplying it as an argument in the above constructor.
 
 **IMPORTANT**
 * **You can only instantiate the gyroscope once**.
