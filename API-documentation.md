@@ -30,7 +30,7 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [void attach(unsigned short pin)](#void-attachunsigned-short-pin)
         * [unsigned int getDistance()](#unsigned-int-getdistance-2)
         * [unsigned int getMedianDistance(short iterations)](#unsigned-int-getmediandistanceshort-iterations-2)
-    * [Odometer(unsigned int pulsesPerMeter)]#odometerunsigned-int-pulsespermeter)
+    * [Odometer(unsigned int pulsesPerMeter)](#odometerunsigned-int-pulsespermeter)
         * [int attach(unsigned short odometerPin)](#int-attachunsigned-short-odometerpin)
         * [void begin()](#void-begin)
         * [unsigned long getDistance()](#unsigned-long-getdistance)
@@ -562,6 +562,31 @@ void loop() {
    gyro.update();
    Serial.println(gyro.getAngularDisplacement());
    delay(30);
+}
+```
+
+### unsigned int calibrate(unsigned int measurements)
+Gets a good representation of the gyroscope's offset. This is the average value that the gyroscope returns while it is standing still. It is the equivalent of noise and therefore has to be ignored, so to conduct useful measurements. As an argument, you can _optionally_ provide the amount of sample measurements you want to conduct, in order to derive an average value from them. If no argument is provided, then the default amount of measurements, which is `100`, will be used.
+
+
+**Example**
+```arduino
+#include <Wire.h>
+#include <Smartcar.h>
+
+Gyroscope gyro;
+
+void setup() {
+  gyro.attach();
+  Serial.begin(9600);
+  delay(1500);
+  gyro.begin();
+  Serial.println("Calibrating gyroscope, this might take some seconds");
+  unsigned int offset = gyro.calibrate();
+  Serial.print("This gyro's offset value is: ");
+}
+
+void loop() {
 }
 ```
 
