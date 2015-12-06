@@ -52,7 +52,7 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [void updateMotors()](#void-updatemotors)
         * [void go(int centimeters)](#void-goint-centimeters)
         * [void rotate(int degrees)](#void-rotateint-degrees)
-        * [void setMotorSpeed(#void-setmotorspeedint-leftmotorspeed-int-rightmotorspeed)
+        * [void setMotorSpeed](#void-setmotorspeedint-leftmotorspeed-int-rightmotorspeed)
 
 ## Dependencies
 In order to start using the library in your Arduino sketch, you have to include the Smartcar shield library and the Wire library (for the Gyroscope and the SRF08 sensor). You can achieve that in the *standard C/C++* way, by using the `#include` statements like this:
