@@ -39,7 +39,7 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [void begin(unsigned short samplingPeriod)](#void-beginunsigned-short-samplingperiod)
         * [void update()](#void-update)
         * [int getAngularDisplacement()](#int-getangulardisplacement)
-        * [unsigned int calibrate(unsigned int measurements)]
+        * [unsigned int calibrate(unsigned int measurements)](#unsigned-int-calibrateunsigned-int-measurements)
     * [Car(unsigned short orientation)](#carunsigned-short-shieldorientation)
         * [void begin(Odometer encoder1, Odometer encoder2, Gyroscope gyro)](#void-beginodometer-encoder1-odometer-encoder2-gyroscope-gyro)
         * [void setSpeed(float speed)](#void-setspeedfloat-speed)
