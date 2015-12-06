@@ -794,6 +794,7 @@ car.go(-50);
 Allows the vehicle to rotate around its axis according to the specified degrees. The sign of the value, implies the direction, with positive values causing the car to rotate clockwise and the negative values, counter clockwise. The car rotates by having the motors on one side spinning and the other side immobilized. The current speed and angle before starting the method will be logged down and then the car will rotate to the specified degrees with a predetermined speed. After the completion of `rotate`, *the original speed and angle will be restored*. The predetermined speed is defined by the constants GO_CRUISE_SPEED and GO_RAW_SPEED in [Car.cpp](https://github.com/platisd/smartcar-shield/blob/master/src/Car.cpp).
 
 **Note:** In order to use this method, you must have used a gyroscope in the `Car::begin` function.  If you haven't, this method will have no effect.
+
 **Note:** Do not expect absolute accuracy using this method. Apart of the gyroscope's hardware limitations, even if the car stops spinning the wheels when it has reached the desired degree, due to inertia there can be some drift. You could always try and improve the accuracy of rotation by implementing your own stabilization algorithm.
 
 **Example**
