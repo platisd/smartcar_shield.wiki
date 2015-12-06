@@ -212,7 +212,7 @@ By default, the SRF08 sensor measurements last 70 milliseconds, _blocking_ the e
 
 > **Settings:** Gain: 31 Range: 7 Delay: 6 
 
-> **Results:** Maximum range: 34 centimeters - Measurements every 6 milliseconds
+> > **Results:** Maximum range: 34 centimeters - Measurements every 6 milliseconds
 
 > **Settings:** Gain: 0 Range: 23 Delay: 11
 
@@ -220,7 +220,7 @@ By default, the SRF08 sensor measurements last 70 milliseconds, _blocking_ the e
 
 > **Settings:** Gain: 10 Range: 35 Delay: 15
 
->**Results:** Maximum range: 155 centimeters - Measurements every 15 milliseconds
+> > **Results:** Maximum range: 155 centimeters - Measurements every 15 milliseconds
 
 **Example**
 ```arduino
@@ -232,7 +232,7 @@ By default, the SRF08 sensor measurements last 70 milliseconds, _blocking_ the e
 
 > **Settings:** Gain: 31 Range: 7 Delay: 6 
 
-> **Results:** Maximum range: 34 centimeters - Measurements every 6 milliseconds
+> > **Results:** Maximum range: 34 centimeters - Measurements every 6 milliseconds
 
 > **Settings:** Gain: 0 Range: 23 Delay: 11
 
@@ -240,7 +240,7 @@ By default, the SRF08 sensor measurements last 70 milliseconds, _blocking_ the e
 
 > **Settings:** Gain: 10 Range: 35 Delay: 15
 
->**Results:** Maximum range: 155 centimeters - Measurements every 15 milliseconds
+> > **Results:** Maximum range: 155 centimeters - Measurements every 15 milliseconds
 
 **Example**
 
@@ -253,7 +253,7 @@ By default, the SRF08 sensor measurements last 70 milliseconds, _blocking_ the e
 
 > **Settings:** Gain: 31 Range: 7 Delay: 6 
 
-> **Results:** Maximum range: 34 centimeters - Measurements every 6 milliseconds
+> > **Results:** Maximum range: 34 centimeters - Measurements every 6 milliseconds
 
 > **Settings:** Gain: 0 Range: 23 Delay: 11
 
@@ -261,7 +261,7 @@ By default, the SRF08 sensor measurements last 70 milliseconds, _blocking_ the e
 
 > **Settings:** Gain: 10 Range: 35 Delay: 15
 
->**Results:** Maximum range: 155 centimeters - Measurements every 15 milliseconds
+> > **Results:** Maximum range: 155 centimeters - Measurements every 15 milliseconds
 
 **Example**
 
