@@ -11,40 +11,40 @@ You can use as many infrared and ultra sound sensors your development platform a
 ## Contents
 * [Dependencies](#dependencies)
 * [API Components](#api-components)
-    * [SR04(unsigned int maxDistance)](#sonar)
-        * [void attach(unsigned short triggerPin, unsigned short echoPin)](#void-attachint-triggerpin-int-echopin)
+    * [SR04(unsigned int maxDistance)](#sr04unsigned-int-maxdistance)
+        * [void attach(unsigned short triggerPin, unsigned short echoPin)](#void-attachunsigned-short-triggerpin-unsigned-short-echopin)
         * [unsigned int getDistance()](#unsigned-int-getdistance)
-        * [unsigned int getMedianDistance(short iterations)](#unsigned-int-getmediandistanceint-iterations)
-    * SRF08()
-        * [void attach(unsigned short address)]
-        * [unsigned int getDistance()]
-        * [unsigned int getMedianDistance(short iterations)]
-        * [void setGain(unsigned short gainValue)]
-        * [void setRange(unsigned short rangeValue)]
-        * [void setPingDelay(unsigned short milliseconds)]
-        * [void changeAddress(unsigned short newAddress)]
-        * [unsigned short getLightReading()]
-    * [GP2D120()]
-    * [GP2Y0A02()]
-    * [GP2Y0A21()]
-        * [void attach(unsigned short pin)](#void-attachint-ir_pin)
+        * [unsigned int getMedianDistance(short iterations)](#unsigned-int-getmediandistanceshort-iterations)
+    * [SRF08()](#srf08)
+        * [void attach(unsigned short address)](#void-attachunsigned-short-address)
         * [unsigned int getDistance()](#unsigned-int-getdistance-1)
-        * [unsigned int getMedianDistance(short iterations)](#unsigned-int-getmediandistanceint-iterations-1)
-    * [Odometer(unsigned int pulsesPerMeter)](#odometer)
+        * [unsigned int getMedianDistance(short iterations)](#unsigned-int-getmediandistanceshort-iterations-1)
+        * [void setGain(unsigned short gainValue)](#void-setgainunsigned-short-gainvalue)
+        * [void setRange(unsigned short rangeValue)](#void-setrangeunsigned-short-rangevalue)
+        * [void setPingDelay(unsigned short milliseconds)](#void-setpingdelayunsigned-short-milliseconds)
+        * [void changeAddress(unsigned short newAddress)](#void-changeaddressunsigned-short-newaddress)
+        * [unsigned short getLightReading()](#unsigned-short-getlightreading)
+    * [GP2D120()](#gp2d120)
+    * [GP2Y0A02()](#gp2y0a02)
+    * [GP2Y0A21()](#gp2y0a21)
+        * [void attach(unsigned short pin)](#void-attachunsigned-short-pin)
+        * [unsigned int getDistance()](#unsigned-int-getdistance-2)
+        * [unsigned int getMedianDistance(short iterations)](#unsigned-int-getmediandistanceshort-iterations-2)
+    * [Odometer(unsigned int pulsesPerMeter)]#odometerunsigned-int-pulsespermeter)
         * [int attach(unsigned short odometerPin)](#int-attachunsigned-short-odometerpin)
-        * [void begin()](#void-begin-1)
+        * [void begin()](#void-begin)
         * [unsigned long getDistance()](#unsigned-long-getdistance)
-    * [Gyroscope(int offset)](#gyroscope)
+    * [Gyroscope(int offset)](#gyroscopeint-offset)
         * [void attach()](#void-attach)
-        * [void begin(unsigned short samplingPeriod)](#void-begin-2)
+        * [void begin(unsigned short samplingPeriod)](#void-beginunsigned-short-samplingperiod)
         * [void update()](#void-update)
         * [int getAngularDisplacement()](#int-getangulardisplacement)
         * [unsigned int calibrate(unsigned int measurements)]
-    * [Car(unsigned short orientation)](#carunsigned-short-orientation)
-        * [void begin(Odometer encoder1, Odometer encoder2, Gyroscope gyro)](#void-begin)
+    * [Car(unsigned short orientation)](#carunsigned-short-shieldorientation)
+        * [void begin(Odometer encoder1, Odometer encoder2, Gyroscope gyro)](#void-beginodometer-encoder1-odometer-encoder2-gyroscope-gyro)
         * [void setSpeed(float speed)](#void-setspeedfloat-speed)
         * [void setAngle(int degrees)](#void-setangleint-degrees)
-        * [float getSpeed()](#int-getspeed)
+        * [float getSpeed()](#float-getspeed)
         * [int getAngle()](#int-getangle)
         * [void stop()] (#void-stop)
         * [void enableCruiseControl(float Kp, float Ki, float Kd, unsigned short frequency)](#void-enablecruisecontrolfloat-kp-float-ki-float-kd-unsigned-short-frequency)
@@ -52,7 +52,7 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [void updateMotors()](#void-updatemotors)
         * [void go(int centimeters)](#void-goint-centimeters)
         * [void rotate(int degrees)](#void-rotateint-degrees)
-        * [void setMotorSpeed(int leftMotorSpeed, int rightMotorSpeed)](#void-setmotorspeedint-leftmotorspeed-int-rightmotorspeed)
+        * [void setMotorSpeed(#void-setmotorspeedint-leftmotorspeed-int-rightmotorspeed)
 
 ## Dependencies
 In order to start using the library in your Arduino sketch, you have to include the Smartcar shield library and the Wire library (for the Gyroscope and the SRF08 sensor). You can achieve that in the *standard C/C++* way, by using the `#include` statements like this:
