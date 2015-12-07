@@ -692,7 +692,7 @@ car.setAngle(0);
 ```
 
 ### float getSpeed()
-During cruise control mode, it returns the actual ground speed of the vehicle, which is not necessarily the same as the one supplied by the user. Otherwise, it returns the speed (PWM frequency value) supplied by the user. If the user has previously supplied an out of range value in `setSpeed(float speed)` then `getSpeed()` will return the valid value that was actually used.
+This function returns the speed (either as PWM frequency value or meters per second, depending on the mode) as supplied by the user. If the user has previously supplied an out of range value in `setSpeed(float speed)` then `getSpeed()` will return the valid value that was actually used.
 
 **Example**
 ```arduino
