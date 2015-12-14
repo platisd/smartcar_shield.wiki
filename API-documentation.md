@@ -841,7 +841,7 @@ Allows the manual control of the speed on each side of the car. Use this method 
 **Example**
 
 A movement equivalent to:
-``
+```arduino
 car.setSpeed(200);
 car.setAngle(0);
 ```
