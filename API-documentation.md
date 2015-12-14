@@ -34,6 +34,7 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [int attach(unsigned short odometerPin)](#int-attachunsigned-short-odometerpin)
         * [void begin()](#void-begin)
         * [unsigned long getDistance()](#unsigned-long-getdistance)
+        * [float getSpeed()]()
     * [Gyroscope(int offset)](#gyroscopeint-offset)
         * [void attach()](#void-attach)
         * [void begin(unsigned short samplingPeriod)](#void-beginunsigned-short-samplingperiod)
@@ -462,6 +463,31 @@ void setup(){
 void loop(){
     int traveledDistance = encoder.getDistance(); //get distance traveled since begin() in setup()
     Serial.println(traveledDistance); // print the traveled distance
+    delay(200); //run the above every 200 milliseconds
+}
+```
+
+### float getSpeed()
+Get the last measured speed, in meters per second, by the specific Odometer. Beware that if the wheels are stopped, then this function will return the last speed before the wheels were completely immobilized. This happens due to the fact that speed is measured every time a pulse from the Odometer is read. Therefore, when wheels are not moving, no pulses arrive and subsequently, the speed readings are not getting updated.
+
+
+**Example**
+
+```arduino
+#include <Smartcar.h>
+#include <Wire.h>
+
+Odometer encoder;
+const int encoderPin = 19; //digital pin 19
+
+void setup(){
+    Serial.begin(9600);
+    encoder.attach(encoderPin);
+    encoder.begin(); // begin measurement HERE
+}
+void loop(){
+    float encoderSpeed = encoder.getSpeed(); //get the last measured speed from the encoder
+    Serial.println(encoderSpeed); // print the traveled distance
     delay(200); //run the above every 200 milliseconds
 }
 ```
