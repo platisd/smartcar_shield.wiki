@@ -24,4 +24,5 @@ Download the latest build from the [official Downloads page](http://arduino.cc/e
 In order to start working with the Smartcar, you will need the [Smartcar shield](https://github.com/platisd/smartcar_shield) library itself and the [Wire](http://arduino.cc/en/reference/Wire) library that is included with Arduino IDE. The installation method for the external library is very eloquently illustrated in the [Arduino - Libraries](http://arduino.cc/en/Guide/Libraries) guide.
 
 The recommended way of installing the Smartcar shield library, is through the library manager. In the Arduino IDE open the library manager: Sketch → Include library → Manage libraries
+
 In the search field, fill in the name of the library you want to install (i.e. Smartcar shield) and click on install. Whenever a new release is available, you will receive a notification through your IDE to update.
