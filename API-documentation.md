@@ -69,7 +69,7 @@ The above lines must be written **every** time, if you want to use the Smartcar 
 ### SR04(unsigned int maxDistance)
 The constructor of an SR04 instance, representing programmatically an HC-SR04 ultra sound sensor that measures distance. You have to _instantiate_ an SR04 in order to be able to read data from it. You should do this _before_ your `void setup()` function in order for the object variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
 
-**Note:** Optionally, you can provide an argument which will set the maximum distance the sensor will measure. The default value is set to 70 and is defined by the DEFAULT_MAX_US_DISTANCE in [SR04.cpp](https://github.com/platisd/smartcar_shield/blob/master/src/SR04.cpp). The HC-SR04 sensor, theoretically can detect distances up to 4 meters, however in practice measurements over 120 centimeters become increasingly unreliable and noisy.
+**Note:** Optionally, you can provide an argument which will set the maximum distance the sensor will measure. The default value is set to 70 and is defined by the DEFAULT_MAX_US_DISTANCE in [SR04.cpp](../blob/master/src/SR04.cpp). The HC-SR04 sensor, theoretically can detect distances up to 4 meters, however in practice measurements over 120 centimeters become increasingly unreliable and noisy.
 
 **Note:** In order to ensure compatibility with the previous iterations of this library, you can use the alias `Sonar` instead of SR04 if you wish, however it is not guaranteed that this convention will remain in the long run.
 
@@ -106,7 +106,7 @@ void setup(){
 ````
 
 ### unsigned int getDistance()
-Get the distance measured by the specific ultra sound sensor in centimeters. The default maximum distance the sensor can detect is set to 70 and is defined by the DEFAULT_MAX_US_DISTANCE in [SR04.cpp](https://github.com/platisd/smartcar_shield/blob/master/src/SR04.cpp). The HC-SR04 sensor, theoretically can detect distances up to 4 meters, however in practice, measurements over 120 centimeters become increasingly unreliable. If nothing was found within the appropriate range, `0` will be returned instead, as an indication of an error. During measurements, the execution of the sketch is blocked and a measurement can last up to approximately 20 milliseconds.
+Get the distance measured by the specific ultra sound sensor in centimeters. The default maximum distance the sensor can detect is set to 70 and is defined by the DEFAULT_MAX_US_DISTANCE in [SR04.cpp](../blob/master/src/SR04.cpp). The HC-SR04 sensor, theoretically can detect distances up to 4 meters, however in practice, measurements over 120 centimeters become increasingly unreliable. If nothing was found within the appropriate range, `0` will be returned instead, as an indication of an error. During measurements, the execution of the sketch is blocked and a measurement can last up to approximately 20 milliseconds.
 
 **Example**
 ```arduino
@@ -380,7 +380,7 @@ int rearDistance = rearIR.getMedianDistance(10); //get the median of the last 10
 ### Odometer(unsigned int pulsesPerMeter)
 The constructor of an Odometer instance, representing programmatically an odometer (speed encoder) sensor that measures motor revolutions and thus an approximation of the traveled distance. You have to _instantiate_ an Odometer in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
 
-The constructor receives an argument defining how many pulses the encoder detects per traveled meter, in order for the sensor to be able to let you know, how much distance the vehicle has traveled. This greatly varies among the various settings, wheels and encoders, so if you do not want to use the default pulses per meter ratio, which is defined in [Odometer.cpp](https://github.com/platisd/smartcar_shield/blob/master/src/Odometer.cpp) and particularly the Odometer::DEFAULT_PULSES_PER_METER constant, then you should provide it as an argument. If you do not know how to find out that value for your own car, please refer to the [FAQ](FAQ).
+The constructor receives an argument defining how many pulses the encoder detects per traveled meter, in order for the sensor to be able to let you know, how much distance the vehicle has traveled. This greatly varies among the various settings, wheels and encoders, so if you do not want to use the default pulses per meter ratio, which is defined in [Odometer.cpp](../blob/master/src/Odometer.cpp) and particularly the Odometer::DEFAULT_PULSES_PER_METER constant, then you should provide it as an argument. If you do not know how to find out that value for your own car, please refer to the [FAQ](FAQ).
 
 **IMPORTANT**
 * **You can only instantiate up to two odometers**
