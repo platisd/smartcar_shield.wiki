@@ -842,13 +842,13 @@ Allows the manual control of the speed on each side of the car. Use this method 
 
 A movement equivalent to:
 ```arduino
-car.setSpeed(200);
+car.setSpeed(50);
 car.setAngle(0);
 ```
 ```arduino
-car.setMotorSpeed(200,200);
+car.setMotorSpeed(50,50);
 ```
 Rotating fast around its axis, counter clockwise, spinning wheels on both sides but opposite directions.
 ```arduino
-car.setMotorSpeed(-150,150);
+car.setMotorSpeed(-80,80);
 ```
