@@ -675,18 +675,18 @@ A Smartcar that is able to rotate, go to specific distances and do cruise contro
 car.begin(encoderRight, encoderLeft, gyro);
 ```
 ### void setSpeed(float speed)
-Set the speed that the car will drive. The argument you provide, is in reality how much you want to deviate from the "neutral" (immobilized) state. The method will receive two kind of arguments, depending on whether we are on the cruise control mode or not. If we are on cruise control, then its input is the actual (ground) speed of the car, in meters/sec. The car will try to maintain that speed, regardless of how heavy it is, how charged the batteries are or other disturbances. If we are not on cruise control, then the input corresponds to the (PWM) signal that is fed to the motors. In that case, the absolute range is from 0 (immobilized) to 255 (full speed).
-In both modes, the sign of the argument implies the direction that the car will move, with positive making the car move forward and negative, backward. Furthermore, if an out of range value is supplied, either too large or too small, it will be constrained to the maximum and minimum allowed values respectively. You can find the maximum and minimum allowed speed for both modes in [Car.cpp](https://github.com/platisd/smartcar_shield/blob/master/src/Car.cpp) and particularly the values `MAX_FRONT_RAW_SPEED`, `MAX_BACK_RAW_SPEED`, `MAX_BACK_CRUISE_SPEED` and `MAX_FRONT_CRUISE_SPEED`.
+Set the speed that the car will drive. The argument you provide, is in reality how much you want to deviate from the "neutral" (immobilized) state. The method will receive two kind of arguments, depending on whether we are on the cruise control mode or not. If we are on cruise control, then its input is the actual (ground) speed of the car, in meters/sec. The car will try to maintain that speed, regardless of how heavy it is, how charged the batteries are or other disturbances. If we are not on cruise control, then the input corresponds to the signal that is fed to the motors. In that case, the range is from -100 (full speed backward) to 100 (full speed forward), with 0 immobilizing the car. Essentially, in this mode, the argument stands for the percentage of the full speed that is applied to the motors. (e.g. speed 50, means half of the full speed forward)
+In both modes, the sign of the argument implies the direction that the car will move, with positive making the car move forward and negative, backward. Furthermore, if an out of range value is supplied, either too large or too small, it will be constrained to the maximum and minimum allowed values respectively. You can find the maximum and minimum allowed speed for the cruise control mode in [Car.cpp](https://github.com/platisd/smartcar_shield/blob/master/src/Car.cpp) and particularly the values `MAX_BACK_CRUISE_SPEED` and `MAX_FRONT_CRUISE_SPEED`.
 
 **Example**
 
-If cruise control mode is OFF: Set the speed to 200, moving forward
+If cruise control mode is OFF: Set the speed to 80, moving forward
 ```arduino
-car.setSpeed(200);
+car.setSpeed(80);
 ```
-If cruise control mode is OFF: Set the speed to 255, moving backward
+If cruise control mode is OFF: Set the speed to 50, moving backward
 ```arduino
-car.setSpeed(-255);
+car.setSpeed(-50);
 ```
 If cruise control mode is ON: Set the speed to 1.5 meters per second, moving forward
 ```arduino
@@ -718,14 +718,14 @@ car.setAngle(0);
 ```
 
 ### float getSpeed()
-This function returns the speed (either as PWM frequency value or meters per second, depending on the mode) as supplied by the user. If the user has previously supplied an out of range value in `setSpeed(float speed)` then `getSpeed()` will return the valid value that was actually used.
+This function returns the speed (either as the percentage of the full speed or in meters per second, depending on the mode) as supplied by the user. If the user has previously supplied an out of range value in `setSpeed(float speed)` then `getSpeed()` will return the valid value that was actually used.
 
 **Example**
 ```arduino
-car.setSpeed(200); //a valid PWM value (in non cruise control mode)
-int currentSpeed = car.getSpeed(); //currentSpeed == 200
+car.setSpeed(60); //a valid speed percentage value (in non cruise control mode)
+int currentSpeed = car.getSpeed(); //currentSpeed == 60
 car.setSpeed(-5550); //an invalid value
-currentSpeed = car.getSpeed(); //currentSpeed == -255 or whatever the minimum allowed speed is
+currentSpeed = car.getSpeed(); //currentSpeed == -100
 ```
 
 ### int getAngle()
