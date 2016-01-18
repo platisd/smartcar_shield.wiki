@@ -49,6 +49,7 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [int getAngle()](#int-getangle)
         * [void stop()] (#void-stop)
         * [void enableCruiseControl(float Kp, float Ki, float Kd, unsigned short frequency)](#void-enablecruisecontrolfloat-kp-float-ki-float-kd-unsigned-short-frequency)
+        * [boolean cruiseControlEnabled()](#)
         * [void disableCruiseControl()](#void-disablecruisecontrol)
         * [void updateMotors()](#void-updatemotors)
         * [void go(int centimeters)](#void-goint-centimeters)
@@ -763,6 +764,19 @@ car.enableCruiseControl();
 Using custom PID values. The first value is the P, the second is the I, the third is the D and the last one is the frequency that the controller algorithm is updated. You do not have to provide all of the arguments. If you want to just define the P,I and D values leaving the frequency as is, then just don't provide a fourth argument.
 ```arduino
 car.enableCruiseControl(2.0,0,5.0,60);
+```
+
+### boolean cruiseControlEnabled()
+Returns a boolean value (true or false) depending on whether the cruise control mode is currently enabled or not. For example, you can use it in order to check what mode the car is currently in and adjust the input to `setSpeed` accordingly.
+
+```arduino
+car.enableCruiseControl();
+//more code here
+if (car.cruiseControlEnabled()){
+  car.setSpeed(1.5); //set the speed to 1.5 meters per second
+}else{
+  car.setSpeed(50); //otherwise set the speed to 50 percent of the total power
+}
 ```
 
 ### void disableCruiseControl()
