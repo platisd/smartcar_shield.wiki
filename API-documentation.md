@@ -57,11 +57,12 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [void setMotorSpeed(int leftMotorSpeed, int rightMotorSpeed)](#void-setmotorspeedint-leftmotorspeed-int-rightmotorspeed)
 
 ## Dependencies
-In order to start using the library in your Arduino sketch, you have to include the Smartcar shield library and the Wire library (for the Gyroscope and the SRF08 sensor). You can achieve that in the *standard C/C++* way, by using the `#include` statements like this:
+In order to start using the library in your Arduino sketch, you have to include the Smartcar shield library, the Wire library (for the Gyroscope and the SRF08 sensor) and the Servo library (for a Servo motor and an ESC). You can achieve that in the *standard C/C++* way, by using the `#include` statements like this:
 
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
 ```
 
 The above lines must be written **every** time, if you want to use the Smartcar shield library.
@@ -78,6 +79,7 @@ The constructor of an SR04 instance, representing programmatically an HC-SR04 ul
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
 
 SR04 rearSonar;
 //It's the same as: Sonar rearSonar;
@@ -96,6 +98,8 @@ Always use this function **first** in the `void setup()` in order to initialize 
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
+
 
 SR04 rearSonar;
 const int TRIG_PIN = 38; //sensor's trig pin
