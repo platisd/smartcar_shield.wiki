@@ -937,7 +937,7 @@ car.rotate(-60);
 ### void setMotorSpeed(int leftMotorSpeed, int rightMotorSpeed)
 Allows the manual control of the speed on each side of the car. Use this method if you want to drive the vehicle in a totally customized manner. The first argument is intended for the left motor and the second argument controls the right motor. The range of the values is the same as with `setSpeed` when not in the cruise control mode. The sign of the values implies direction, where positive stands for forward and negative for backward.
 
-**Note:** This won't work while cruise control is enabled.
+**Note:** This won't work while cruise control is enabled or if you are not using the default setup, in other words to steer the car in a  tank-manner, using the DC motors that are connected to the shield.
 
 **Example**
 
