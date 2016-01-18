@@ -643,21 +643,83 @@ void loop() {
 ### Car(unsigned short shieldOrientation)
 The constructor of a Car instance. The Car class represents programmatically the Smartcar and contains the core functionality of the library. You have to _instantiate_ a Car in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
 
+There are three ways to instantiate a car. This one, which takes optionally at most one argument, that indicates the shield's orientation. You should only care about this, if you have placed the shield NOT in the intended way, where motors that were supposed to be on the right, are found on the left and vice versa. **If you are using the default setup of the platform (i.e. the Smartcar, with a Smartcar shield properly aligned) you do not need to use any argument.**
+
 **Note:** You should instantiate the Car class only once.
 
-**Note:** the method can _optionally_ receive one argument, specifying the orientation of the shield and whether the terminals intended for the right motors are connected to the right and the left to the left. If you have followed the default setup, you do not need to supply any argument. In the opposite case, you will need to supply `Car::INVERTED` as an argument to the constructor.
+**Note:** The constructor can _optionally_ receive one argument, specifying the orientation of the shield and whether the terminals intended for the right motors are connected to the right and the left to the left. If you have followed the default setup, you do not need to supply any argument. In the opposite case, you will need to supply `INVERTED` as an argument to the constructor.
 
 **Note:** If you are going to utilize sensors to enrich the car's movement (i.e. `go`, `rotate` or cruise control) then you **must** instantiate the Car class **after** the various sensors, before the `setup()`.
 
 **Example**
 ```arduino
-#include <Wire.h>
 #include <Smartcar.h>
+#include <Wire.h>
 #include <Servo.h>
 
 //here you should instantiate sensors
 Car car;
-//Car car(Car::INVERTED); //could have also been used like this if you want to use inverted orientation
+//Car car(INVERTED); //could have also been used like this if you want to use inverted orientation
+
+void setup(){
+  // put your setup code here, to run once:
+}
+
+void loop(){
+  // put your main code here, to run repeatedly:
+}
+```
+
+### Car(SteeringMotor *steering, unsigned short shieldOrientation)
+The constructor of a Car instance. The Car class represents programmatically the Smartcar and contains the core functionality of the library. You have to _instantiate_ a Car in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
+
+There are three ways to instantiate a car. This one, which takes optionally at most two arguments, indicates the Servo motor which is steering the car along with the pin it is connected to and the shield's orientation. You should only care about the second argument, if you have placed the shield NOT in the intended way, where motors that were supposed to be on the right, are found on the left and vice versa. **If you are using the default setup of the platform (i.e. the Smartcar, with a Smartcar shield properly aligned) you do not need to use the second argument.**
+
+**Note:** You should instantiate the Car class only once.
+
+**Note:** The constructor's first argument designates the usage of a servo motor that handles the steering of the car, along with the pin it is connected to. In order to specify that, please use the `useServo(unsigned short pin)` method, as an argument.
+
+**Note:** If you are going to utilize sensors to enrich the car's movement (i.e. `go`, `rotate` or cruise control) then you **must** instantiate the Car class **after** the various sensors, before the `setup()`.
+
+**Example**
+```arduino
+#include <Smartcar.h>
+#include <Wire.h>
+#include <Servo.h>
+
+//here you should instantiate sensors
+Car car(useServo(5)); //initialize the car, that uses a servo motor for steering that is attached to pin 5
+//Car car(useServo(5), INVERTED); //as the above, but the motors attached to the shield, used only for throttling, are attached the opposite - than the default - way
+
+void setup(){
+  // put your setup code here, to run once:
+}
+
+void loop(){
+  // put your main code here, to run repeatedly:
+}
+```
+
+
+### Car(SteeringMotor *steering, ThrottleMotor *throttle)
+The constructor of a Car instance. The Car class represents programmatically the Smartcar and contains the core functionality of the library. You have to _instantiate_ a Car in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
+
+There are three ways to instantiate a car. This one, which takes exactly two arguments, indicates the Servo motor which is steering the car along with the pin it is connected to and the ESC used to throttle the car, as well as the pin it is attached to. Using this constructor, means that you are totally independent from motors that are connected on the shield and that you can adopt this library for bigger miniature vehicles, with fundamentally different setup.
+
+**Note:** You should instantiate the Car class only once.
+
+**Note:** If you are using a car, that utilizes such a setup, therefore not using any motor connected to the shield (if using the shield at all), then please use the method `useServo(unsigned short pin)` in order to provide the servo argument and the method `useESC(unsigned short pin)` in order to provide the esc argument.
+
+**Note:** If you are going to utilize sensors to enrich the car's movement (i.e. `go`, `rotate` or cruise control) then you **must** instantiate the Car class **after** the various sensors, before the `setup()`.
+
+**Example**
+```arduino
+#include <Smartcar.h>
+#include <Wire.h>
+#include <Servo.h>
+
+//here you should instantiate sensors
+Car car(useServo(5), useESC(6)); //initialize the car, that uses a servo motor for steering that is attached to pin 5 and an ESC attached to pin 6
 
 void setup(){
   // put your setup code here, to run once:
