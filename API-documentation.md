@@ -117,6 +117,7 @@ Get the distance measured by the specific ultra sound sensor in centimeters. The
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
 
 SR04 rearSonar;
 const int TRIG_PIN = 38; //sensor's trig pin
@@ -153,6 +154,7 @@ The constructor of an SRF08 instance, representing programmatically an SRF08 ult
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
 
 SRF08 frontSensor;
 
@@ -171,6 +173,7 @@ Always use this function **first** in the `void setup()` in order to initialize 
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
 
 SRF08 frontSensor;
 
@@ -186,6 +189,7 @@ Get the distance measured by the specific ultra sound sensor in centimeters. The
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
 
 SRF08 frontSensor;
 
@@ -309,6 +313,7 @@ All of the SHARP infrared sensors, are used in the same way, with the only diffe
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 GP2Y0A21 frontIR; //instantiate a GP2Y0A21 sensor
 GP2Y0A02 backIR; //instantiate a GP2Y0A02 sensor
@@ -331,6 +336,7 @@ Always use this function **first** in the `void setup()` in order to initialize 
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 GP2Y0A21 frontIR;
 const int IR_pin = A5; //set analog pin 5 to receive infra red's data
@@ -353,6 +359,7 @@ If a distance is out of range (either too close or too far away) 0 will be retur
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
 
 GP2D120 sideIR;
 
@@ -395,6 +402,7 @@ The constructor receives an argument defining how many pulses the encoder detect
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 //instantiate two odometers that detect 150 pulses per meter
 Odometer encoderLeft(150), encoderRight(150);
@@ -414,6 +422,7 @@ void loop(){
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 Odometer encoder;
 const int encoderPin = 2; //digital pin 2
@@ -435,6 +444,7 @@ Start measuring distances with the Odometer. Call this function every time you w
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 Odometer encoder;
 const int encoderPin = 3; //digital pin 3
@@ -456,6 +466,7 @@ Get the currently traveled distance, in centimeters, since the beginning of the 
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 Odometer encoder;
 const int encoderPin = 18; //digital pin 18
@@ -481,6 +492,7 @@ Get the last measured speed, in meters per second, by the specific Odometer. Bew
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 Odometer encoder;
 const int encoderPin = 19; //digital pin 19
@@ -506,6 +518,7 @@ The constructor of a Gyroscope instance, representing programmatically a gyrosco
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 Gyroscope gyro;
 
@@ -535,6 +548,7 @@ Initiate a measurement by the Gyroscope. It is suggested to call this function _
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 Gyroscope gyro;
 
@@ -558,6 +572,7 @@ void loop() {
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 Gyroscope gyro;
 
@@ -579,6 +594,7 @@ Get the current angular displacement, in degrees, since the beginning of the mea
 ```arduino
 #include <Smartcar.h>
 #include <Wire.h>
+#include <Servo.h>
 
 Gyroscope gyro;
 
@@ -604,6 +620,7 @@ Gets a good representation of the gyroscope's offset. This is the average value 
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
 
 Gyroscope gyro;
 
@@ -634,6 +651,7 @@ The constructor of a Car instance. The Car class represents programmatically the
 ```arduino
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
 
 //here you should instantiate sensors
 Car car;
@@ -799,6 +817,7 @@ Allows the car to maintain a stable speed by updating the PID controller. If you
 
 #include <Wire.h>
 #include <Smartcar.h>
+#include <Servo.h>
 
 Odometer encoderLeft, encoderRight;
 Car car;
