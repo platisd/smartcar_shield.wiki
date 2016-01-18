@@ -49,7 +49,7 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [int getAngle()](#int-getangle)
         * [void stop()] (#void-stop)
         * [void enableCruiseControl(float Kp, float Ki, float Kd, unsigned short frequency)](#void-enablecruisecontrolfloat-kp-float-ki-float-kd-unsigned-short-frequency)
-        * [boolean cruiseControlEnabled()](#)
+        * [boolean cruiseControlEnabled()](#boolean-cruisecontrolenabled)
         * [void disableCruiseControl()](#void-disablecruisecontrol)
         * [void updateMotors()](#void-updatemotors)
         * [void go(int centimeters)](#void-goint-centimeters)
