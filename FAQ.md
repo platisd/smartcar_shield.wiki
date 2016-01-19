@@ -17,7 +17,10 @@ In cruise control mode, the vehicle attempts to move at a stable speed, regardle
 
 For maximum performance, a user should optimize their PID controller, using the Kp, Ki and Kd variables as arguments in the [enableCruiseControl](API-documentation#void-enablecruisecontrolfloat-kp-float-ki-float-kd-unsigned-short-frequency) method, as well as the frequency that the controller will be accessed.
 
-### How can I optimize the PID algorithm of the cruise control?
+### How can I optimize the PID controller algorithm of the cruise control?
+To put it very simply, you optimize or _tune_ a PID controller by changing the Kp, Ki and Kd values and observing its behavior/output. If the oscillations in the output in its effort to reach the desired outcome are nominal and if the controller reaches the desired state fast enough, then you have a well tuned PID controller.
+
+There are many ways to do that, but for reference you can have a look at the [Ziegler-Nichols method](https://en.wikipedia.org/wiki/Ziegler%E2%80%93Nichols_method). Alternatively, you can have look at more empirical and practical approaches here: [What are good strategies for tuning PID loops?](http://robotics.stackexchange.com/questions/167/what-are-good-strategies-for-tuning-pid-loops)
 ### How do I calibrate the gyroscope?
 ### How do I calibrate the speed encoders?
 ### How do I use an existing class with a less complicated name?
