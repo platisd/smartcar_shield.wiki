@@ -22,7 +22,7 @@ The platform is equipped the necessary hardware and software to perform the foll
    * [API documentation]
    * [Example sketches]
    * [FAQ](FAQ)
-   * Library documentation
+   * [Library architecture](Library-architecture)
 
 [Start-up guide]:Start-up-guide
 [API documentation]:API-documentation
