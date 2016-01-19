@@ -1,7 +1,7 @@
 ## Contents
 
 * [How does the cruise control work?](#how-does-the-cruise-control-work)
-* [How can I optimize the PID algorithm of the cruise control?](#how-can-i-optimize-the-pid-algorithm-of-the-cruise-control)
+* [How can I optimize the PID algorithm of the cruise control?](#how-can-i-optimize-the-pid-controller-algorithm-of-the-cruise-control)
 * [How do I calibrate the gyroscope?](#how-do-i-calibrate-the-gyroscope)
 * [How do I calibrate the speed encoders?](#how-do-i-calibrate-the-speed-encoders)
 * [How do I use an existing class with a less complicated name?](#how-do-i-use-an-existing-class-with-a-less-complicated-name)
