@@ -32,6 +32,27 @@ As this number depends on the encoder disk, as well as the sensitivity of the od
 
 Finally, you should provide that number as an argument in the Odometer [constructor](API-documentation#odometerunsigned-int-pulsespermeter), so you can get accurate [distances](API-documentation#unsigned-long-getdistance) in centimeters and [speed](API-documentation#float-getspeed) in meters per second, while using the appropriate functions.
 ### How do I use an existing class with a less complicated name?
+If you want to create an alias for a class (e.g. instead of GP2Y0A02, just IR) you should use the `typedef` function. Below, you can find an example that illustrates the creation of an alias for the GP2Y0A02 class.
+
+```arduino
+#include <Wire.h>
+#include <Smartcar.h>
+#include <Servo.h>
+
+typedef GP2Y0A02 IR; //give a more simple name to the GP2Y0A02 class
+
+IR infrared;
+
+void setup() {
+  Serial.begin(9600);
+  infrared.attach(A0);
+}
+
+void loop() {
+  Serial.println(infrared.getDistance());
+  delay(500);
+}
+```
 ### How can I add a new sensor in the library?
 ### Where can I buy an already assembled shield and car?
 ### Why does the \<X\> sensor not work?
