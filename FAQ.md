@@ -20,8 +20,9 @@ For maximum performance, a user should optimize their PID controller, using the 
 ### How can I optimize the PID controller algorithm of the cruise control?
 To put it very simply, you optimize or _tune_ a PID controller by changing the Kp, Ki and Kd values and observing its behavior/output. If the oscillations in the output in its effort to reach the desired outcome are nominal and if the controller reaches the desired state fast enough, then you have a well tuned PID controller.
 
-There are many ways to do that, but for reference you can have a look at the [Ziegler-Nichols method](https://en.wikipedia.org/wiki/Ziegler%E2%80%93Nichols_method). Alternatively, you can have look at more empirical and practical approaches here: [What are good strategies for tuning PID loops?](http://robotics.stackexchange.com/questions/167/what-are-good-strategies-for-tuning-pid-loops)
+There are many ways to do that, but for reference you can have a look at the [Ziegler-Nichols method](https://en.wikipedia.org/wiki/Ziegler%E2%80%93Nichols_method). Alternatively, you can have look at some more empirical and practical approaches here: [What are good strategies for tuning PID loops?](http://robotics.stackexchange.com/questions/167/what-are-good-strategies-for-tuning-pid-loops)
 ### How do I calibrate the gyroscope?
+The gyroscope, even at its idle state (when it is being still), produces an output, which usually varies between a range. This noise can affect the stability of our readings, if not taken into consideration during the calculations from which we derive the angular displacement. Therefore, we need to define an [offset](../blob/master/src/Gyroscope.cpp#L12) (as well as a [threshold](https://github.com/platisd/smartcar_shield/blob/master/src/Gyroscope.cpp#L15)) in order to filter out this invalid measurements.
 ### How do I calibrate the speed encoders?
 ### How do I use an existing class with a less complicated name?
 ### How can I add a new sensor in the library?
