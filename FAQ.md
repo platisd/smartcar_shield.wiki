@@ -13,6 +13,10 @@
 ***
 
 ### How does the cruise control work?
+In cruise control mode, the vehicle attempts to move at a stable speed, regardless of various external disturbances. External disturbances could include the floor's friction, the weight of the car, the voltage battery drops etc. It is essential, if the user wants to make sure that the car will move at a specific speed, regardless of those factors. The algorithm utilized in order to achieve that is called [PID controller](http://www.csimn.com/CSI_pages/PIDforDummies.html). Nevertheless, the fact that the car _attempts_ to maintain its speed, does not necessarily mean that it actually accomplishes that and particularly in an efficient manner.
+
+For maximum performance, a user should optimize their PID controller, using the Kp, Ki and Kd variables as arguments in the [enableCruiseControl](API-documentation#void-enablecruisecontrolfloat-kp-float-ki-float-kd-unsigned-short-frequency) method, as well as the frequency that the controller will be accessed.
+
 ### How can I optimize the PID algorithm of the cruise control?
 ### How do I calibrate the gyroscope?
 ### How do I calibrate the speed encoders?
