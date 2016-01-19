@@ -10,6 +10,8 @@
 * [Why does the \<X\> sensor not work?](#why-does-the-x-sensor-not-work)
 * [How can I use this library with a servo motor and an ESC?](#how-can-i-use-this-library-with-a-servo-motor-and-an-esc)
 
+***
+
 ### How does the cruise control work?
 ### How can I optimize the PID algorithm of the cruise control?
 ### How do I calibrate the gyroscope?
