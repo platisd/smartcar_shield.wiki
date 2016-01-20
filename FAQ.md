@@ -71,4 +71,4 @@ To be honest, no idea! It could be due to a great number of reasons. Follow the 
 And then, ask for help. :)
 
 ### Can I use this library even if I do not have the shield, but just a car with a servo motor and an ESC?
-Yes! Just use the appropriate arguments in the constructor, i.e. `Car car(useServo(5), useESC(6))` if your servo is connected to pin 5 and your ESC to pin 6. Of course some functions that are related to specific hardware components (e.g. the gyroscope) will not work.
+Yes! Just use the appropriate arguments in the constructor, i.e. `Car car(useServo(5), useESC(6))` if your servo is connected to pin 5 and your ESC to pin 6. Of course some functions that are related to specific hardware components (e.g. the gyroscope) will not work. Finally, please verify that the various values for are valid for your [servo motor](../blob/master/src/ServoMotor.cpp#L10-L12) or [ESC](../blob/master/src/ESCMotor.cpp#L12-L14).
