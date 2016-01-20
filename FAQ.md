@@ -54,6 +54,21 @@ void loop() {
 }
 ```
 ### How can I add a new sensor in the library?
-### Where can I buy an already assembled shield and car?
+If you want support for a new sensor to be added in the library, then you can open an [Issue](../issues) and we can discuss about it. Alternatively, if you have developed something already, you can create a pull request. Keep in mind however, that the library should maintain its [architectural structure](Library-architecture). So, if it is a distance sensor, it should at least extend the `DistanceSensor` class and if it is a motor, the `Motor` and `ThrottleMotor` or `SteeringMotor` classes.
+### Where can I buy an already assembled car or Smartcar shield?
+Short answer: You cannot.
+
+Or to be precise, I am not aware of any shop that sells the Smartcar kits already assembled. The Smartcar shield is not being sold by me, in any form, assembled or not. If you live nearby and want one assembled or have a specific reason not to be able to print and assemble one yourself, [send me a message](https://platis.solutions/#contact) and we can discuss about what can be done.
+
 ### Why does the \<X\> sensor not work?
-### How can I use this library with a servo motor and an ESC?
+To be honest, no idea! It could be due to a great number of reasons. Follow the troubleshooting guide below, before asking for help:
+* Is the sensor getting powered? Check whether the voltage and ground pins connected correctly.
+* Is the component _sufficiently_ powered? Is the voltage correct? If so, does the sensor get enough current? If your batteries are depleted or have a power hungry component, the current (especially when supplied from the Arduino power pins) might not be enough.
+* Are the signal pins correctly connected? Check also whether they correspond with what you have declared in your code.
+* Is it a code related issue? Create a new sketch and add ONLY the code necessary for this sensor.
+* Does the Arduino itself have a problem? Upload a very simple sketch to the Arduino (e.g. blinking a LED or printing a string through the Serial port) and verify whether something as basic as this works.
+
+And then, ask for help. :)
+
+### Can I use this library if I do not have the shield, but just a car with a servo motor and an ESC?
+Yes! Just use the appropriate arguments in the constructor, i.e. `Car car(useServo(5), useESC(6))` if your servo is connected to pin 5 and your ESC to pin 6. Of course some functions that are related to specific hardware components (e.g. the gyroscope) will not work.
