@@ -8,7 +8,7 @@
 * [How can I add a new sensor in the library?](#how-can-i-add-a-new-sensor-in-the-library)
 * [Where can I buy an already assembled shield and car?](#where-can-i-buy-an-already-assembled-shield-and-car)
 * [Why does the \<X\> sensor not work?](#why-does-the-x-sensor-not-work)
-* [How can I use this library with a servo motor and an ESC?](#how-can-i-use-this-library-with-a-servo-motor-and-an-esc)
+* [Can I use this library even if I do not have the shield, but just a car with a servo motor and an ESC?](#can-i-use-this-library-if-i-do-not-have-the-shield-but-just-a-car-with-a-servo-motor-and-an-esc)
 
 ***
 
@@ -70,5 +70,5 @@ To be honest, no idea! It could be due to a great number of reasons. Follow the 
 
 And then, ask for help. :)
 
-### Can I use this library if I do not have the shield, but just a car with a servo motor and an ESC?
+### Can I use this library even if I do not have the shield, but just a car with a servo motor and an ESC?
 Yes! Just use the appropriate arguments in the constructor, i.e. `Car car(useServo(5), useESC(6))` if your servo is connected to pin 5 and your ESC to pin 6. Of course some functions that are related to specific hardware components (e.g. the gyroscope) will not work.
