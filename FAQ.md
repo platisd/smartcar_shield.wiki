@@ -8,7 +8,7 @@
 * [How can I add a new sensor in the library?](#how-can-i-add-a-new-sensor-in-the-library)
 * [Where can I buy an already assembled shield and car?](#where-can-i-buy-an-already-assembled-shield-and-car)
 * [Why does the \<X\> sensor not work?](#why-does-the-x-sensor-not-work)
-* [Can I use this library even if I do not have the shield, but just a car with a servo motor and an ESC?](#can-i-use-this-library-if-i-do-not-have-the-shield-but-just-a-car-with-a-servo-motor-and-an-esc)
+* [Can I use this library even if I do not have the shield, but just a car with a servo motor and an ESC?](#can-i-use-this-library-even-if-i-do-not-have-the-shield-but-just-a-car-with-a-servo-motor-and-an-esc)
 
 ***
 
