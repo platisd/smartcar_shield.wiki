@@ -6,7 +6,7 @@
 * [How do I calibrate the speed encoders?](#how-do-i-calibrate-the-speed-encoders)
 * [How do I use an existing class with a less complicated name?](#how-do-i-use-an-existing-class-with-a-less-complicated-name)
 * [How can I add a new sensor in the library?](#how-can-i-add-a-new-sensor-in-the-library)
-* [Where can I buy an already assembled shield and car?](#where-can-i-buy-an-already-assembled-shield-and-car)
+* [Where can I buy an already assembled car or the Smartcar shield?](#where-can-i-buy-an-already-assembled-car-or-the-smartcar-shield)
 * [Why does the \<X\> sensor not work?](#why-does-the-x-sensor-not-work)
 * [Can I use this library even if I do not have the shield, but just a car with a servo motor and an ESC?](#can-i-use-this-library-even-if-i-do-not-have-the-shield-but-just-a-car-with-a-servo-motor-and-an-esc)
 
@@ -55,7 +55,7 @@ void loop() {
 ```
 ### How can I add a new sensor in the library?
 If you want support for a new sensor to be added in the library, then you can open an [Issue](../issues) and we can discuss about it. Alternatively, if you have developed something already, you can create a pull request. Keep in mind however, that the library should maintain its [architectural structure](Library-architecture). So, if it is a distance sensor, it should at least extend the `DistanceSensor` class and if it is a motor, the `Motor` and `ThrottleMotor` or `SteeringMotor` classes.
-### Where can I buy an already assembled car or Smartcar shield?
+### Where can I buy an already assembled car or the Smartcar shield?
 Short answer: You cannot.
 
 Or to be precise, I am not aware of any shop that sells the Smartcar kits already assembled. The Smartcar shield is not being sold by me, in any form, assembled or not. If you live nearby and want one assembled or have a specific reason not to be able to print and assemble one yourself, [send me a message](https://platis.solutions/#contact) and we can discuss about what can be done.
