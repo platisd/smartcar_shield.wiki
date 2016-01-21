@@ -25,7 +25,7 @@ The platform is equipped the necessary hardware and software to perform the foll
    * [FAQ](FAQ)
    * [Library architecture](Library-architecture)
 * **Other**
-   * [Who uses this platform?]
+   * [Platform adaptations](Platform-adaptations)
 
 [Start-up guide]:Start-up-guide
 [API documentation]:API-documentation
