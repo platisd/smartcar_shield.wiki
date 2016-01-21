@@ -16,8 +16,8 @@ The platform is equipped the necessary hardware and software to perform the foll
 ## Contents
 * **Hardware**
    * List of materials
-   * How to order one
-   * Eagle CAD files
+   * [How to order one](FAQ#where-can-i-buy-an-already-assembled-car-or-the-smartcar-shield)
+   * [Eagle CAD files](../tree/master/extras/eagle/smartcar_shield)
 * **Software**
    * [Start-up guide]
    * [API documentation]
