@@ -1,4 +1,4 @@
-# Platform adaptations
+# Platform adoptions
 In this page the educational initiatives or individual projects that are using or have used the Smartcar platform thus far are listed. If you are an adopter, please [contact me](https://platis.solutions/#contact), along with a small description of the context you use the platform in and you can be included in the list.
 
 **Note:** Projects utilizing previous iterations of this library (e.g. [Smartcar sensors](https://github.com/platisd/smartcar_sensors) or [AndroidCar](https://github.com/platisd/AndroidCar)), will not be presented below.
