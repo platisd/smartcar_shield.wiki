@@ -1,7 +1,7 @@
 # Welcome to the Smartcar wiki!
 
 ## Introduction
-This wiki documents the **Smartcar**, a small mini vehicle and robotics platform based on Arduino and the Smartcar shield. The platform uses open source components, both on software and hardware level and is meant to be used for educational purposes. It is aimed at novice users, who either have no previous experience with the domain and/or do not want to bother with the implementation details, of the lower level electronics that are utilized.
+This wiki documents the **Smartcar**, a miniature vehicle and robotics platform based on Arduino and the Smartcar shield. The platform uses open source components, both on software and hardware level and is meant to be used for educational purposes. It is aimed at novice users, who either have no previous experience with the domain and/or do not want to bother with the implementation details, of the lower level electronics that are utilized.
 This library is based on the [Smartcar Core](https://github.com/platisd/smartcar_sensors), [Smartcar Sensors](https://github.com/platisd/smartcar_core) and [AndroidCar](https://github.com/platisd/AndroidCar) libraries. It is relatively standardized, meaning that it can be used out-of-the-box in various hardware set ups. Particularly, the default setting includes the Smartcar shield connected to four DC motors. This is considered as the default set up. If the user wants to utilize a servo to steer the vehicle and/or an ESC to throttle, then this can be accomplished with the addition of at most two arguments in the constructor of the class, that programmatically represents our vehicle.
 
 ## Features
