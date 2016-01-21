@@ -31,4 +31,4 @@ The platform is equipped the necessary hardware and software to perform the foll
 [Hardware schematics]:Hardware-schematics
 
 ## License
-All code contained in this repository, is covered by **GPLv3**. Text and other media are published under the **CC BY-SA 4.0**. Please respect the open source licenses of this project. :+1:
+All code contained in this repository, is covered by **GPLv3**. Text and other media are published under the **CC BY 4.0**. Please respect the open source licenses of this project. :+1:
