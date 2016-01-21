@@ -4,8 +4,8 @@ In this page the educational initiatives or individual projects that are using o
 **Note** that projects utilizing previous iterations of this library (e.g. [Smartcar sensors](https://github.com/platisd/smartcar_sensors) or [AndroidCar](https://github.com/platisd/AndroidCar)), are not displayed below.
 
 ## Adopters
-* 1st Gymnasium of Rhodes - Roboholics (2015 - Present)
-* University of Gothenburg - DIT524 (2016 - Present)
+* [1st Gymnasium of Rhodes - Roboholics](#1st-gymnasium-of-rhodes---roboholics) (2015 - Present)
+* [University of Gothenburg - DIT524](#university-of-gothenburg---dit524) (2016 - Present)
 
 
 ***
