@@ -11,6 +11,7 @@ The platform is equipped the necessary hardware and software to perform the foll
 * Drive specified distance
 * Maintain a stable speed (regardless of battery supply and weight)
 * Measure distances using infrared and ultrasonic sensors
+* Measure angular displacement using the gyroscope
 
 ## Contents
 * **Hardware**
