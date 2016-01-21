@@ -60,6 +60,8 @@ Short answer: You cannot.
 
 Or to be precise, I am not aware of any shop that sells the Smartcar kits already assembled. The Smartcar shield is not being sold by me, in any form, assembled or not. If you live nearby and want one assembled or have a specific reason not to be able to print and assemble one yourself, [send me a message](https://platis.solutions/#contact) and we can discuss about what can be done.
 
+Of course you can always make one yourself! Just buy the necessary components, [print out the shield](../tree/master/extras/eagle/smartcar_shield) and assemble everything yourself. It's not hard!
+
 ### Why does the \<X\> sensor not work?
 To be honest, no idea! It could be due to a great number of reasons. Follow the troubleshooting guide below, before asking for help:
 * Is the sensor getting powered? Check whether the voltage and ground pins connected correctly.
