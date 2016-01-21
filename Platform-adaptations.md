@@ -5,6 +5,20 @@ In this page the educational initiatives or individual projects that are using o
 
 ## Adopters
 * [1st Gymnasium of Rhodes - Roboholics](#1st-gymnasium-of-rhodes---roboholics) (2015 - Present)
+A voluntary team of 12-14 year old students and a teacher from the 1st Gymnasium of Rhodes, are using the Smartcar platform in order to learn programming and develop an autonomous vehicle that can drive itself around a track, using the collected sensor data. They own two Smartcar vehicles and in 2017 they plan to take part in a competition for miniature autonomous vehicles, the "Folkracer". The University of Gothenburg is a scientific partner of the team and provides them tutoring and consulting.
+
+![the car](http://i.imgur.com/pVf301B.jpg)
+
+![the track](http://i.imgur.com/xVF1WdO.jpg)
+
+![the track room](http://i.imgur.com/GsUry5J.jpg)
+
+![students1](http://i.imgur.com/8iix0aA.jpg)
+
+![students2](http://i.imgur.com/lozgTos.jpg)
+
+![students3](http://i.imgur.com/6SwVfFS.jpg)
+
 * [University of Gothenburg - DIT524](#university-of-gothenburg---dit524) (2016 - Present)
 
 
