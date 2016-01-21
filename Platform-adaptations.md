@@ -11,7 +11,7 @@ In this page the educational initiatives or individual projects that are using o
 ***
 
 ### 1st Gymnasium of Rhodes - Roboholics
-A voluntary team of 12-14 year old students and a teacher from the 1st Gymnasium of Rhodes, are using the Smartcar platform in order to learn programming and develop an autonomous vehicle that can drive itself around a track, using the collected sensor data. They own two Smartcar vehicles and in 2017 they plan to take part in a competition for miniature autonomous vehicles, the "Folkracer". The University of Gothenburg is a scientific partner of the team and provides them tutoring and consulting.
+A voluntary team of 12-14 year old students and a teacher from the 1st Gymnasium of Rhodes, are using the Smartcar platform in order to learn programming and develop an autonomous vehicle that can drive itself around a track, using the collected sensor data. They own 2 Smartcar vehicles and in 2017 they plan to take part in a competition for miniature autonomous vehicles, the "Folkracer". The University of Gothenburg is a scientific partner of the team and provides them tutoring and consulting.
 
 ![the car](http://i.imgur.com/pVf301B.jpg)
 
