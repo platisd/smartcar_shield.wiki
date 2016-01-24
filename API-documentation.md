@@ -40,7 +40,7 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [void begin(unsigned short samplingPeriod)](#void-beginunsigned-short-samplingperiod)
         * [void update()](#void-update)
         * [int getAngularDisplacement()](#int-getangulardisplacement)
-        * [int calibrate(int measurements)](#int-calibrate-int-measurements)
+        * [int calibrate(int measurements)](#int-calibrateint-measurements)
     * [Car(unsigned short shieldOrientation](#carunsigned-short-shieldorientation)
     * [Car(SteeringMotor *steering, unsigned short shieldOrientation)](#carsteeringmotor-steering-unsigned-short-shieldorientation)
     * [Car(SteeringMotor *steering, ThrottleMotor *throttle)](#carsteeringmotor-steering-throttlemotor-throttle)
