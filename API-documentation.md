@@ -40,7 +40,7 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [void begin(unsigned short samplingPeriod)](#void-beginunsigned-short-samplingperiod)
         * [void update()](#void-update)
         * [int getAngularDisplacement()](#int-getangulardisplacement)
-        * [unsigned int calibrate(unsigned int measurements)](#unsigned-int-calibrateunsigned-int-measurements)
+        * [int calibrate(int measurements)](#int-calibrate-int-measurements)
     * [Car(unsigned short shieldOrientation](#carunsigned-short-shieldorientation)
     * [Car(SteeringMotor *steering, unsigned short shieldOrientation)](#carsteeringmotor-steering-unsigned-short-shieldorientation)
     * [Car(SteeringMotor *steering, ThrottleMotor *throttle)](#carsteeringmotor-steering-throttlemotor-throttle)
@@ -614,7 +614,7 @@ void loop() {
 }
 ```
 
-### unsigned int calibrate(unsigned int measurements)
+### int calibrate(int measurements)
 Gets a good representation of the gyroscope's offset. This is the average value that the gyroscope returns while it is standing still. It is the equivalent of noise and therefore has to be ignored, so to conduct useful measurements. As an argument, you can _optionally_ provide the amount of sample measurements you want to conduct, in order to derive an average value from them. If no argument is provided, then the default amount of measurements, which is `100`, will be used.
 
 
