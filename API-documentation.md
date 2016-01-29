@@ -59,12 +59,12 @@ You can use as many infrared and ultra sound sensors your development platform a
         * [void setMotorSpeed(int leftMotorSpeed, int rightMotorSpeed)](#void-setmotorspeedint-leftmotorspeed-int-rightmotorspeed)
 
 ## Dependencies
-In order to start using the library in your Arduino sketch, you have to include the Smartcar shield library, the Wire library (for the Gyroscope and the SRF08 sensor) and the Servo library (for a Servo motor and an ESC). You can achieve that in the *standard C/C++* way, by using the `#include` statements like this:
+In order to start using the library in your Arduino sketch, you have to include the Smartcar shield library. If you are using Arduino IDE 1.6.5 or lower, then you will have to include the Wire library (for the Gyroscope and the SRF08 sensor) and the Servo library (for a Servo motor and an ESC). You can achieve that in the *standard C/C++* way, by using the `#include` statements like this:
 
 ```arduino
-#include <Wire.h>
 #include <Smartcar.h>
-#include <Servo.h>
+//#include <Wire.h> //uncomment for Arduino IDE 1.6.5 or lower
+//#include <Servo.h>
 ```
 
 The above lines must be written **every** time, if you want to use the Smartcar shield library.
@@ -79,9 +79,7 @@ The constructor of an SR04 instance, representing programmatically an HC-SR04 ul
 
 **Example**
 ```arduino
-#include <Wire.h>
 #include <Smartcar.h>
-#include <Servo.h>
 
 SR04 rearSonar;
 //It's the same as: Sonar rearSonar;
@@ -98,10 +96,7 @@ void loop(){
 Always use this function **first** in the `void setup()` in order to initialize the HC-SR04 sensor and define the pins that it will be connected to, namely the echo pin and the trigger pin. Don't forget that you can attach many sensors as long as they are on different pins. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
 
 ```arduino
-#include <Wire.h>
 #include <Smartcar.h>
-#include <Servo.h>
-
 
 SR04 rearSonar;
 const int TRIG_PIN = 38; //sensor's trig pin
@@ -117,9 +112,7 @@ Get the distance measured by the specific ultra sound sensor in centimeters. The
 
 **Example**
 ```arduino
-#include <Wire.h>
 #include <Smartcar.h>
-#include <Servo.h>
 
 SR04 rearSonar;
 const int TRIG_PIN = 38; //sensor's trig pin
@@ -154,9 +147,7 @@ The constructor of an SRF08 instance, representing programmatically an SRF08 ult
 
 **Example**
 ```arduino
-#include <Wire.h>
 #include <Smartcar.h>
-#include <Servo.h>
 
 SRF08 frontSensor;
 
@@ -173,9 +164,7 @@ void loop() {
 Always use this function **first** in the `void setup()` in order to initialize the SRF08 sensor and define its I2C address. If no address is provided, then the SRF08 default address (0x70 or 112) will be used instead. If you are planning to use more than one SRF08 ultrasonic sensor, you have to assign them different addresses. In case you do not know which is the I2C address of a particular SRF08 sensor, run the [I2C scanner](http://gammon.com.au/forum/?id=10896&reply=6#reply6) sketch, by Nick Gammon. Remember that you cannot use an SRF08 sensor, without attaching it first.
 
 ```arduino
-#include <Wire.h>
 #include <Smartcar.h>
-#include <Servo.h>
 
 SRF08 frontSensor;
 
@@ -189,9 +178,7 @@ Get the distance measured by the specific ultra sound sensor in centimeters. The
 
 **Example**
 ```arduino
-#include <Wire.h>
 #include <Smartcar.h>
-#include <Servo.h>
 
 SRF08 frontSensor;
 
@@ -314,8 +301,6 @@ All of the SHARP infrared sensors, are used in the same way, with the only diffe
 **Example**
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 GP2Y0A21 frontIR; //instantiate a GP2Y0A21 sensor
 GP2Y0A02 backIR; //instantiate a GP2Y0A02 sensor
@@ -337,8 +322,6 @@ Always use this function **first** in the `void setup()` in order to initialize 
 
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 GP2Y0A21 frontIR;
 const int IR_pin = A5; //set analog pin 5 to receive infra red's data
@@ -359,9 +342,7 @@ If a distance is out of range (either too close or too far away) 0 will be retur
 
 **Example**
 ```arduino
-#include <Wire.h>
 #include <Smartcar.h>
-#include <Servo.h>
 
 GP2D120 sideIR;
 
@@ -403,8 +384,6 @@ The constructor receives an argument defining how many pulses the encoder detect
 **Example**
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 //instantiate two odometers that detect 150 pulses per meter
 Odometer encoderLeft(150), encoderRight(150);
@@ -423,8 +402,6 @@ void loop(){
 **Example**
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 Odometer encoder;
 const int encoderPin = 2; //digital pin 2
@@ -445,8 +422,6 @@ Start measuring distances with the Odometer. Call this function every time you w
 
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 Odometer encoder;
 const int encoderPin = 3; //digital pin 3
@@ -467,8 +442,6 @@ Get the currently traveled distance, in centimeters, since the beginning of the 
 
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 Odometer encoder;
 const int encoderPin = 18; //digital pin 18
@@ -493,8 +466,6 @@ Get the last measured speed, in meters per second, by the specific Odometer. Bew
 
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 Odometer encoder;
 const int encoderPin = 19; //digital pin 19
@@ -519,8 +490,6 @@ The constructor of a Gyroscope instance, representing programmatically a gyrosco
 **Example**
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 Gyroscope gyro;
 
@@ -549,8 +518,6 @@ Initiate a measurement by the Gyroscope. It is suggested to call this function _
 **Example**
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 Gyroscope gyro;
 
@@ -573,8 +540,6 @@ void loop() {
 
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 Gyroscope gyro;
 
@@ -595,8 +560,6 @@ Get the current angular displacement, in degrees, since the beginning of the mea
 **Example**
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 Gyroscope gyro;
 
@@ -620,9 +583,7 @@ Gets a good representation of the gyroscope's offset. This is the average value 
 
 **Example**
 ```arduino
-#include <Wire.h>
 #include <Smartcar.h>
-#include <Servo.h>
 
 Gyroscope gyro;
 
@@ -654,8 +615,6 @@ There are three ways to instantiate a car. This one, which takes optionally at m
 **Example**
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 //here you should instantiate sensors
 Car car;
@@ -684,8 +643,6 @@ There are three ways to instantiate a car. This one, which takes optionally at m
 **Example**
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 //here you should instantiate sensors
 Car car(useServo(5)); //initialize the car, that uses a servo motor for steering that is attached to pin 5
@@ -715,8 +672,6 @@ There are three ways to instantiate a car. This one, which takes exactly two arg
 **Example**
 ```arduino
 #include <Smartcar.h>
-#include <Wire.h>
-#include <Servo.h>
 
 //here you should instantiate sensors
 Car car(useServo(5), useESC(6)); //initialize the car, that uses a servo motor for steering that is attached to pin 5 and an ESC attached to pin 6
@@ -878,10 +833,7 @@ Allows the car to maintain a stable speed by updating the PID controller. If you
 
 **Example**
 ```arduino
-
-#include <Wire.h>
 #include <Smartcar.h>
-#include <Servo.h>
 
 Odometer encoderLeft, encoderRight;
 Car car;
