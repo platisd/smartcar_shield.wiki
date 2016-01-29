@@ -690,10 +690,15 @@ void loop(){
 }
 ```
 
-### void begin(Odometer encoder1, Odometer encoder2, Gyroscope gyro);
-Always use this function in the `void setup()` in order to initialize the car. This function initializes the motor pins.
+### void begin()
+### void begin(Odometer &encoder1)
+### void begin(HeadingSensor &heading)
+### void begin(Odometer &encoder, HeadingSensor &heading)
+### void begin(Odometer &encoder1, Odometer &encoder2)
+### void begin(Odometer &encoder1, Odometer &encoder2, HeadingSensor &heading)
+Always use **one** of the above functions in the `void setup()` in order to initialize the car. This function initializes the motor pins and allows the Car to use some additional sensors in order to provide enhanced functionality, such as turning according to specified degrees or travelling specified distances.
 
-**Note:** The method can _optionally_ receive up to three arguments, depending on the functionality you want to achieve. If you just want to move the car manually around, then you do not need to provide any arguments. If you want the car to rotate at specified degrees (using `rotate(int degrees)`), you should  provide a gyroscope as an argument and/or if you want the car to move at specified distances and be able to be in cruise control mode, you should attach one or two encoders. If you want the full functionality, provide all three arguments (recommended).
+**Note:** The method can _optionally_ receive up to three arguments, depending on the functionality you want to achieve. If you just want to move the car manually around, then you do not need to provide any arguments. If you want the car to rotate at specified degrees (using `rotate(int degrees)`), you should  provide a gyroscope (or something else that is a Heading sensor, such as the [MPU6050](https://github.com/platisd/smartcar_MPU6050)) as an argument and/or if you want the car to move at specified distances and be able to be in cruise control mode, you should attach one or two encoders. If you want the full functionality, provide all three arguments (recommended).
 
 **Example**
 
