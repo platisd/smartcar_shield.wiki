@@ -702,34 +702,34 @@ Always use **one** of the above functions in the `void setup()` in order to init
 
 **Example**
 
-The Smartcar basic setup
+* The Smartcar basic setup
 ```arduino
 Car car;
 //more code here
 car.begin()
 ```
-A Smartcar that is able to rotate
+* A Smartcar that is able to rotate
 ```arduino
 Gyroscope gyro;
 Car car;
 //more code here
 car.begin(gyro); //car that is able to rotate
 ```
-A Smartcar that is able to go to specific distances and do basic cruise control
+* A Smartcar that is able to go to specific distances and do basic cruise control
 ```arduino
 Odometer encoderRight;
 Car car;
 //more code here
 car.begin(encoderRight);
 ```
-A Smartcar that is able to go to specific distances and do basic cruise control
+* A Smartcar that is able to go to specific distances and do basic cruise control
 ```arduino
 Odometer encoderRight, encoderLeft;
 Car car;
 //more code here
 car.begin(encoderRight, encoderLeft);
 ```
-A Smartcar that is able to rotate, go to specific distances and do basic cruise control
+* A Smartcar that is able to rotate, go to specific distances and do basic cruise control
 ```arduino
 Odometer encoderRight;
 Gyroscope gyro;
@@ -737,7 +737,7 @@ Car car;
 //more code here
 car.begin(encoderRight, gyro);
 ```
-A Smartcar that is able to rotate, go to specific distances and do cruise control
+* A Smartcar that is able to rotate, go to specific distances and do cruise control (recommended)
 ```arduino
 Odometer encoderRight, encoderLeft;
 Gyroscope gyro;
