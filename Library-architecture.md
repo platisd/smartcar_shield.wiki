@@ -19,4 +19,4 @@ Furthermore, the system supports various distance measuring sensors. The distanc
 ### Class diagram
 In the following picture you can see a UML class diagram, that _abstractly_ depicts the various classes of the Smartcar shield library and the associations between them. The various method names and attributes have not been added for better clarity.
 
-![Smartcar shield library UML Class diagram](http://i.imgur.com/0oLd6kV.png)
+![Smartcar shield library UML Class diagram](http://i.imgur.com/wZJG2e7.png)
