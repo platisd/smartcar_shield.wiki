@@ -44,12 +44,12 @@ You can use as many infrared and ultra sound sensors your development platform a
     * [Car(unsigned short shieldOrientation](#carunsigned-short-shieldorientation)
     * [Car(SteeringMotor *steering, unsigned short shieldOrientation)](#carsteeringmotor-steering-unsigned-short-shieldorientation)
     * [Car(SteeringMotor *steering, ThrottleMotor *throttle)](#carsteeringmotor-steering-throttlemotor-throttle)
-        * [void begin()]
-        * [void begin(Odometer &encoder1)]
-        * [void begin(HeadingSensor &heading)]
-        * [void begin(Odometer &encoder, HeadingSensor &heading)]
-        * [void begin(Odometer &encoder1, Odometer &encoder2)]
-        * [void begin(Odometer &encoder1, Odometer &encoder2, HeadingSensor &heading)]
+        * [void begin()](#void-begin-1)
+        * [void begin(Odometer &encoder)](#void-beginodometer-encoder)
+        * [void begin(HeadingSensor &heading)](#void-beginheadingsensor-heading)
+        * [void begin(Odometer &encoder, HeadingSensor &heading)](#void-beginodometer-encoder-headingsensor-heading)
+        * [void begin(Odometer &encoder1, Odometer &encoder2)](#void-beginodometer-encoder1-odometer-encoder2)
+        * [void begin(Odometer &encoder1, Odometer &encoder2, HeadingSensor &heading)](#void-beginodometer-encoder1-odometer-encoder2-headingsensor-heading)
         * [void setSpeed(float speed)](#void-setspeedfloat-speed)
         * [void setAngle(int degrees)](#void-setangleint-degrees)
         * [float getSpeed()](#float-getspeed-1)
@@ -691,7 +691,7 @@ void loop(){
 ```
 
 ### void begin()
-### void begin(Odometer &encoder1)
+### void begin(Odometer &encoder)
 ### void begin(HeadingSensor &heading)
 ### void begin(Odometer &encoder, HeadingSensor &heading)
 ### void begin(Odometer &encoder1, Odometer &encoder2)
@@ -704,26 +704,45 @@ Always use **one** of the above functions in the `void setup()` in order to init
 
 The Smartcar basic setup
 ```arduino
+Car car;
+//more code here
 car.begin()
 ```
 A Smartcar that is able to rotate
 ```arduino
+Gyroscope gyro;
+Car car;
+//more code here
 car.begin(gyro); //car that is able to rotate
 ```
 A Smartcar that is able to go to specific distances and do basic cruise control
 ```arduino
+Odometer encoderRight;
+Car car;
+//more code here
 car.begin(encoderRight);
 ```
 A Smartcar that is able to go to specific distances and do basic cruise control
 ```arduino
+Odometer encoderRight, encoderLeft;
+Car car;
+//more code here
 car.begin(encoderRight, encoderLeft);
 ```
 A Smartcar that is able to rotate, go to specific distances and do basic cruise control
 ```arduino
+Odometer encoderRight;
+Gyroscope gyro;
+Car car;
+//more code here
 car.begin(encoderRight, gyro);
 ```
 A Smartcar that is able to rotate, go to specific distances and do cruise control
 ```arduino
+Odometer encoderRight, encoderLeft;
+Gyroscope gyro;
+Car car;
+//more code here
 car.begin(encoderRight, encoderLeft, gyro);
 ```
 ### void setSpeed(float speed)
