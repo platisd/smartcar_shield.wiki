@@ -700,6 +700,8 @@ Always use **one** of the above functions in the `void setup()` in order to init
 
 **Note:** The method can _optionally_ receive up to three arguments, depending on the functionality you want to achieve. If you just want to move the car manually around, then you do not need to provide any arguments. If you want the car to rotate at specified degrees (using `rotate(int degrees)`), you should  provide a gyroscope (or something else that is a Heading sensor, such as the [MPU6050](https://github.com/platisd/smartcar_MPU6050)) as an argument and/or if you want the car to move at specified distances and be able to be in cruise control mode, you should attach one or two encoders. If you want the full functionality, provide all three arguments (recommended).
 
+**Important:** Do not worry about the "scary looking" C++ _references_ (&), as you do not have to actually use them. Just instantiate the sensor(s) the provide them as arguments to the `begin()` function
+
 **Example**
 
 * The Smartcar basic setup
@@ -891,7 +893,23 @@ Allows the vehicle to travel the specified distance in centimeters. The sign of 
 
 Drive 100 centimeters (1 meter) forward
 ```arduino
-car.go(100);
+#include <Smartcar.h>
+
+Odometer encoderLeft, encoderRight; //need to know traveled distance
+Car car;
+
+void setup() {
+  Serial.begin(9600);
+  encoderLeft.attach(2);
+  encoderRight.attach(3);
+  encoderLeft.begin();
+  encoderRight.begin();
+  car.begin(encoderLeft, encoderRight);
+  car.go(100);
+}
+
+void loop() {
+}
 ```
 Drive 50 centimeters backward
 ```arduino
@@ -909,7 +927,21 @@ Allows the vehicle to rotate around its axis according to the specified degrees.
 
 Rotate 90 degrees clockwise
 ```arduino
-car.rotate(90);
+#include <Smartcar.h>
+
+Gyroscope gyro; //needed to know how much to rotate
+Car car;
+
+void setup() {
+  Serial.begin(9600);
+  gyro.attach();
+  gyro.begin();
+  car.begin(gyro);
+  car.rotate(90);
+}
+
+void loop() {
+}
 ```
 Drive 60 degrees counter clockwise
 ```arduino
