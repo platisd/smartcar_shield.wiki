@@ -6,7 +6,7 @@ In this page the educational initiatives or individual projects that are using o
 ## Adopters
 * [1st Gymnasium of Rhodes - Roboholics](#1st-gymnasium-of-rhodes---roboholics) (2015 - Present)
 * [University of Gothenburg - DIT524](#university-of-gothenburg---dit524) (2016 - Present)
-* [Chalmers & University of Gothenburg - Carolo Cup] (2015 - 2016)
+* [Chalmers & University of Gothenburg - Carolo Cup](#chalmers--university-of-gothenburg---carolo-cup) (2015 - 2016)
 
 
 ***
@@ -38,6 +38,6 @@ In [DIT524](http://gul.gu.se/public/courseId/71630/lang-en/publicPage.do) an und
 ![DIT524 students](http://i.imgur.com/VOVGVBr.jpg)
 
 ### Chalmers & University of Gothenburg - Carolo Cup
-A team of students from Chalmers and the University of Gothenburg, used the library in order to participate in the Carolo Cup 2016 competition, in Braunschweig, Germany. Their car uses an ESC for throttling and a Servo motor for steering, without being dependent on the hardware shield.
+A team of students from Chalmers and the University of Gothenburg, used the library in order to participate in the Carolo Cup 2016 competition, in Braunschweig, Germany. Their setup involves an ESC for throttling and a Servo motor for steering, therefore without being dependent on the hardware shield.
 
 ![Carolo car](http://i.imgur.com/a5NAasN.jpg)
