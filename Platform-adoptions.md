@@ -38,6 +38,6 @@ In [DIT524](http://gul.gu.se/public/courseId/71630/lang-en/publicPage.do) an und
 ![DIT524 students](http://i.imgur.com/VOVGVBr.jpg)
 
 ### Chalmers & University of Gothenburg - Carolo Cup
-A team of students from Chalmers and the University of Gothenburg, used the library in order to participate in the Carolo Cup 2016 competition, in Braunschweig, Germany. Their setup involves an ESC for throttling and a Servo motor for steering, therefore without being dependent on the hardware shield. The code running on the Arduino can be found [here](https://github.com/platisd/CaroloCup2016/).
+A team of students from Chalmers and the University of Gothenburg, used the library in order to participate in the Carolo Cup 2016 competition, in Braunschweig, Germany. Their setup involves an ESC for throttling and a Servo motor for steering, therefore without being dependent on the hardware shield. The code running on their Arduino can be found [here](https://github.com/platisd/CaroloCup2016/).
 
 ![Carolo car](http://i.imgur.com/a5NAasN.jpg)
