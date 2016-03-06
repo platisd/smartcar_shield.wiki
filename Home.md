@@ -12,7 +12,7 @@ The platform is equipped the necessary hardware and software to perform the foll
 * Maintain a stable speed (regardless of battery supply and weight)
 * Measure distances using infrared and ultrasonic sensors
 * Measure angular displacement using the gyroscope
-* Measure traveled distance, using the speed encoders.
+* Measure traveled distance, using the speed encoders
 
 ## Contents
 * **Hardware**
