@@ -8,7 +8,7 @@ Here you can find the [Smartcar shield](../) library's API documentation that wi
 
 You can use as many infrared and ultra sound sensors your development platform allows. They should all be running independently from each other. Moreover, when using the Arduino IDE, the available API components will be color-coded after being typed, which should help you acclimatize yourself and review code faster.
 
-You can use at most one L3G4200D gyroscope and two wheel encoders. ** *Important:* ** If you are using the _hardware_ Smartcar shield, i.e. you have adopted the default physical setup of the Smartcar platform and not merely utilizing its software library, then please refrain from using pins D8, D9, D10, D11, D12 and D13, as they are already engaged in driving the motors.
+You can use at most one L3G4200D gyroscope and two wheel encoders. ***Important** If you are using the _hardware_ Smartcar shield, i.e. you have adopted the default physical setup of the Smartcar platform and not merely utilizing its software library, then please refrain from using pins D8, D9, D10, D11, D12 and D13, as they are already engaged in driving the motors.
 
 ## Contents
 * [Dependencies](#dependencies)
