@@ -64,8 +64,8 @@ Of course you can always make one yourself! Just buy the necessary components, [
 
 ### Why does the \<X\> sensor not work?
 To be honest, no idea! It could be due to a great number of reasons. Follow the troubleshooting guide below, before asking for help:
-* Is the sensor getting powered? Check whether the voltage and ground pins connected correctly.
-* Is the component _sufficiently_ powered? Is the voltage correct? If so, does the sensor get enough current? If your batteries are depleted or have a power hungry component, the current (especially when supplied from the Arduino power pins) might not be enough.
+* Is the sensor getting powered? Check whether the voltage and ground pins are connected correctly.
+* Is the component _sufficiently_ powered? Check if the the voltage correct. If so, does the sensor get enough current? If your batteries are depleted or have a power hungry component, the current (especially when supplied from the Arduino power pins) might not be enough.
 * Are the signal pins correctly connected? Check also whether they correspond with what you have declared in your code.
 * Is it a code related issue? Create a new sketch and add ONLY the code necessary for this sensor.
 * Does the Arduino itself have a problem? Upload a very simple sketch to the Arduino (e.g. blinking a LED or printing a string through the Serial port) and verify whether something as basic as this works.
