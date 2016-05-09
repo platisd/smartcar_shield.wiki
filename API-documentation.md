@@ -648,7 +648,8 @@ There are two ways to instantiate a car. This one, which takes exactly two argum
 
 **Note:** If you are going to utilize sensors to enrich the car's movement (i.e. `go`, `rotate` or cruise control) then you **must** instantiate the Car class **after** the various sensors, before the `setup()`.
 
-**Example - RC car with Servo motor for steering and ESC for throttling**
+**Example**
+ * RC car with Servo motor for steering and ESC for throttling
 ```arduino
 #include <Smartcar.h>
 
@@ -664,22 +665,22 @@ void loop(){
 }
 ```
 
-**Example - RC car with Servo motor for steering and the default motors, attached to the Smartcar shield, for throttling**
+* RC car with Servo motor for steering and the default motors, attached to the Smartcar shield, for throttling
 ```arduino
 Car car(useServo(3), useShieldMotors()); //initialize the car, that uses a servo motor for steering that is attached to pin 3 and the standard brushed DC motors that are attached to the Smartcar shield
 ```
 
-**Example - RC car with DC motor for steering, attached to the left side of the Smartcar shield and the default motors, attached to the right side of the Smartcar shield, for throttling**
+* RC car with DC motor for steering, attached to the left side of the Smartcar shield and the default motors, attached to the right side of the Smartcar shield, for throttling
 ```arduino
 Car car(useDCMotor(LEFT), useDCMotor(RIGHT)); //initialize the car, that uses a dc motor for steering that is attached to the left side motors and another dc motor for throttling, attached to the right
 ```
 
-**Example - RC car with DC motor for steering and throttling, attached to arbitrary pins**
+* RC car with DC motor for steering and throttling, attached to arbitrary pins
 ```arduino
 Car car(useDCMotor(3,4,5), useDCMotor(8,7,6)); //initialize the car, that uses a dc motor for steering that is attached to pins 3,4 (direction pins) and 5 (PWM enable pin for speed) and another dc motor to pins 8,7 (direction) and 6 (PWM) for throttling
 ```
 
-**Example - RC car with Servo motor for steering and brushed DC motor for throttling, attached to arbitrary pins**
+* RC car with Servo motor for steering and brushed DC motor for throttling, attached to arbitrary pins
 ```arduino
 Car car(useServo(4), useDCMotor(8,7,6)); //initialize the car, that uses a servo motor for steering that is attached to pin 4 and a brushed dc motor to pins 8,7 (direction) and 6 (PWM) for throttling
 ```
