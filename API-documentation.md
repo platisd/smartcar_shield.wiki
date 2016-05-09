@@ -613,7 +613,7 @@ void loop() {
 ### Car(unsigned short shieldOrientation)
 The constructor of a Car instance. The Car class represents programmatically the Smartcar and contains the core functionality of the library. You have to _instantiate_ a Car in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
 
-There are three ways to instantiate a car. This one, which takes optionally at most one argument, that indicates the shield's orientation. You should only care about this, if you have placed the shield NOT in the intended way, where motors that were supposed to be on the right, are found on the left and vice versa. **If you are using the default setup of the platform (i.e. the Smartcar, with a Smartcar shield properly aligned) you do not need to use any argument.**
+There are two ways to instantiate a car. The first one, takes optionally at most one argument, that indicates the shield's orientation. You should only care about this, if you have placed the shield NOT in the intended way, where motors that were supposed to be on the right, are found on the left and vice versa. **If you are using the default setup of the platform (i.e. the Smartcar, with a Smartcar shield properly aligned) you do not need to use any argument.**
 
 **Note:** You should instantiate the Car class only once.
 
@@ -638,39 +638,10 @@ void loop(){
 }
 ```
 
-### Car(SteeringMotor *steering, unsigned short shieldOrientation)
-The constructor of a Car instance. The Car class represents programmatically the Smartcar and contains the core functionality of the library. You have to _instantiate_ a Car in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
-
-There are three ways to instantiate a car. This one, which takes optionally at most two arguments, indicates the Servo motor which is steering the car along with the pin it is connected to and the shield's orientation. You should only care about the second argument, if you have placed the shield NOT in the intended way, where motors that were supposed to be on the right, are found on the left and vice versa. **If you are using the default setup of the platform (i.e. the Smartcar, with a Smartcar shield properly aligned) you do not need to use the second argument.**
-
-**Note:** You should instantiate the Car class only once.
-
-**Note:** The constructor's first argument designates the usage of a servo motor that handles the steering of the car, along with the pin it is connected to. In order to specify that, please use the `useServo(unsigned short pin)` method, as an argument.
-
-**Note:** If you are going to utilize sensors to enrich the car's movement (i.e. `go`, `rotate` or cruise control) then you **must** instantiate the Car class **after** the various sensors, before the `setup()`.
-
-**Example**
-```arduino
-#include <Smartcar.h>
-
-//here you should instantiate sensors
-Car car(useServo(5)); //initialize the car, that uses a servo motor for steering that is attached to pin 5
-//Car car(useServo(5), INVERTED); //as the above, but the motors attached to the shield, used only for throttling, are attached the opposite - than the default - way
-
-void setup(){
-  // put your setup code here, to run once:
-}
-
-void loop(){
-  // put your main code here, to run repeatedly:
-}
-```
-
-
 ### Car(SteeringMotor *steering, ThrottleMotor *throttle)
 The constructor of a Car instance. The Car class represents programmatically the Smartcar and contains the core functionality of the library. You have to _instantiate_ a Car in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
 
-There are three ways to instantiate a car. This one, which takes exactly two arguments, indicates the Servo motor which is steering the car along with the pin it is connected to and the ESC used to throttle the car, as well as the pin it is attached to. Using this constructor, means that you are totally independent from motors that are connected on the shield and that you can adopt this library for bigger miniature vehicles, with fundamentally different setup.
+There are two ways to instantiate a car. This one, which takes exactly two arguments, indicates that the default Smartcar setup is not used. Instead, a separate motor is used for steering, either a Servo motor or a DC motor (found usually in cheap RC cars). Same goes for throttling. An ESC (Electronic Speed Controller) can be used, or a separate brushed DC motor or even the motors controlled through the Smartcar shield. Using this constructor, means that you can be totally independent from motors that are connected on the shield and that you can adopt this library for different miniature vehicles, with fundamentally different setup.
 
 **Note:** You should instantiate the Car class only once.
 
@@ -678,7 +649,7 @@ There are three ways to instantiate a car. This one, which takes exactly two arg
 
 **Note:** If you are going to utilize sensors to enrich the car's movement (i.e. `go`, `rotate` or cruise control) then you **must** instantiate the Car class **after** the various sensors, before the `setup()`.
 
-**Example**
+**Example - RC car with Servo motor for steering and ESC for throttling**
 ```arduino
 #include <Smartcar.h>
 
@@ -692,6 +663,26 @@ void setup(){
 void loop(){
   // put your main code here, to run repeatedly:
 }
+```
+
+**Example - RC car with Servo motor for steering and the default motors, attached to the Smartcar shield, for throttling**
+```arduino
+Car car(useServo(3), useShieldMotors()); //initialize the car, that uses a servo motor for steering that is attached to pin 3 and the standard brushed DC motors that are attached to the Smartcar shield
+```
+
+**Example - RC car with DC motor for steering, attached to the left side of the Smartcar shield and the default motors, attached to the right side of the Smartcar shield, for throttling**
+```arduino
+Car car(useDCMotor(LEFT), useDCMotor(RIGHT)); //initialize the car, that uses a dc motor for steering that is attached to the left side motors and another dc motor for throttling, attached to the right
+```
+
+**Example - RC car with DC motor for steering and throttling, attached to arbitrary pins**
+```arduino
+Car car(useDCMotor(3,4,5), useDCMotor(8,7,6)); //initialize the car, that uses a dc motor for steering that is attached to pins 3,4 (direction pins) and 5 (PWM enable pin for speed) and another dc motor to pins 8,7 (direction) and 6 (PWM) for throttling
+```
+
+**Example - RC car with Servo motor for steering and brushed DC motor for throttling, attached to arbitrary pins**
+```arduino
+Car car(useServo(4), useDCMotor(8,7,6)); //initialize the car, that uses a servo motor for steering that is attached to pin 4 and a brushed dc motor to pins 8,7 (direction) and 6 (PWM) for throttling
 ```
 
 ### void begin()
