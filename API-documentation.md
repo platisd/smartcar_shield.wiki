@@ -45,7 +45,7 @@ You can use at most one L3G4200D gyroscope and two wheel encoders.
         * [void update()](#void-update)
         * [int getAngularDisplacement()](#int-getangulardisplacement)
         * [int calibrate(int measurements)](#int-calibrateint-measurements)
-    * [Car(unsigned short shieldOrientation](#carunsigned-short-shieldorientation)
+    * [Car(unsigned short shieldOrientation)](#carunsigned-short-shieldorientation)
     * [Car(SteeringMotor *steering, ThrottleMotor *throttle)](#carsteeringmotor-steering-throttlemotor-throttle)
         * [void begin()](#void-begin-1)
         * [void begin(Odometer &encoder)](#void-beginodometer-encoder)
