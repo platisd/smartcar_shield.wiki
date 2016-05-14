@@ -665,9 +665,13 @@ void loop(){
 }
 ```
 
-* RC car with Servo motor for steering and the default motors, attached to the Smartcar shield, for throttling
+* RC car with Servo motor for steering and the default motors, attached to (either side of) the Smartcar shield, for throttling
 ```arduino
 Car car(useServo(4), useShieldMotors()); //initialize the car, that uses a servo motor for steering that is attached to pin 4 and the standard brushed DC motors that are attached to the Smartcar shield
+```
+If you notice that the throttle speed is constantly at maximum, then the problem is that the timers for controlling the servo motor are disabling the PWM output at pin 9, which is connected to the motors on the "LEFT" side of the shield. If that is the case, you should connect your throttle motors to the "RIGHT" side of the shield, using the constructor below.
+```arduino
+Car car(useServo(4), useDCMotor(RIGHT));
 ```
 
 * RC car with DC motor for steering, attached to the left side of the Smartcar shield and the default motors, attached to the right side of the Smartcar shield, for throttling
