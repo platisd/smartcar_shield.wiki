@@ -563,7 +563,7 @@ void loop() {
 ```
 
 ### unsigned int getAngularDisplacement()
-Get the current angular displacement, in degrees, since the beginning of the measurement **in the range of [0,360)**.  If you have different set up (orientation of gyroscope) you will have to adapt accordingly. This method will measure the angular displacement (rotation) since the last `begin()`. If `begin()` has been omitted, you will be receiving `0` as result, regardless of rotation. Keep in mind that the longer time has passed since the last `begin()` the less the accurate the results will be, due to error accumulation. You can use `begin()` as often as you must in order to minimize the drift caused from errors. **Always** remember to use `update()` in your main loop along with this method.
+Get the current angular displacement, in degrees, since the beginning of the measurement **in the range of [0,360)**. By the default setup, clockwise movement increases the degree count and counter-clockwise decreases them. If you have different set up (orientation of gyroscope) you will have to adapt accordingly. This method will measure the angular displacement (rotation) since the last `begin()`. If `begin()` has been omitted, you will be receiving `0` as result, regardless of rotation. Keep in mind that the longer time has passed since the last `begin()` the less the accurate the results will be, due to error accumulation. You can use `begin()` as often as you must in order to minimize the drift caused from errors. **Always** remember to use `update()` in your main loop along with this method.
 
 **Example**
 ```arduino
