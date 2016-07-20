@@ -11,7 +11,7 @@ You can use as many infrared and ultra sound sensors your development platform a
 You can use at most one L3G4200D gyroscope and two wheel encoders.
 
 ### Important notice
-**IMPORTANT:** If you are using the _hardware_ Smartcar shield, i.e. you have adopted the default physical setup of the Smartcar platform and not merely utilizing its software library, then please refrain from using pins D8, D9, D10, D11, D12 and D13, as they are already engaged in driving the motors.
+If you are using the _hardware_ Smartcar shield, i.e. you have adopted the default physical setup of the Smartcar platform and not merely utilizing its software library, then please refrain from using pins **D8, D9, D10, D11, D12 and D13**, as they are already engaged in driving the motors.
 
 ## Contents
 * [Dependencies](#dependencies)
