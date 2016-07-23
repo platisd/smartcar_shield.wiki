@@ -779,6 +779,8 @@ Unless the car is equipped with a servo motor that handles the steering, then it
 
 Furthermore, when a brushed DC motor is used for steering (a setup commonly found in cheap RC cars) then the supplied value, will only reflect whether the car will turn towards left or right (with negative and positive value respectively) or continue straight (if the value is 0). To put it simply, this means that values of the same _sign_ produce the same behavior in this particular setup, e.g. setAngle(45) with setAngle(90).
 
+To make _this particular_ mode of steering less confusing, you can alternatively use setAngle(LEFT) for turning left, setAngle(RIGHT) for turning right and finally setAngle(STRAIGHT) for remaining straight.
+
 **Example**
 
 Set the angle to 20 degrees to the left
