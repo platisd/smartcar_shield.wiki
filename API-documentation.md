@@ -675,7 +675,7 @@ If you notice that the throttle speed is constantly at maximum, then the problem
 Car car(useServo(4), useDCMotor(RIGHT));
 ```
 
-* RC car with DC motor for steering, attached to the left side of the Smartcar shield and the default motors, attached to the right side of the Smartcar shield, for throttling
+* RC car with DC motor for steering, attached to the left side of the Smartcar shield some other DC motor(s), attached to the right side of the Smartcar shield, for throttling
 ```arduino
 Car car(useDCMotor(LEFT), useDCMotor(RIGHT)); //initialize the car, that uses a dc motor for steering that is attached to the left side motors and another dc motor for throttling, attached to the right
 ```
