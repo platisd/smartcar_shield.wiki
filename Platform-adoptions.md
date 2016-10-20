@@ -43,3 +43,6 @@ In [DIT524](http://gul.gu.se/public/courseId/71630/lang-en/publicPage.do) an und
 A team of students from Chalmers and the University of Gothenburg, used the library in order to participate in the Carolo Cup 2016 competition, in Braunschweig, Germany. Their setup involves an ESC for throttling and a Servo motor for steering, therefore without being dependent on the hardware shield. The code running on their Arduino can be found [here](https://github.com/platisd/CaroloCup2016/).
 
 ![Carolo car](http://i.imgur.com/a5NAasN.jpg)
+
+### Golden Ridge Robotics - Autonomous Wheelchair
+During a Hackathon, organized by Lenovo at Shenzhen (China), an autonomous wheelchair utilizing the Project Tango technology by Google was developed. The project was selected to be presented to the Premier of the State Council of China, Li Keqiang. More information can be found [here](https://platis.solutions/blog/2016/10/17/an-autonomous-wheelchair-meets-li-keqiang/).
