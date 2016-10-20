@@ -7,6 +7,7 @@ In this page the educational initiatives or individual projects that are using o
 * [1st Gymnasium of Rhodes - Roboholics](#1st-gymnasium-of-rhodes---roboholics) (2015 - Present)
 * [University of Gothenburg - DIT524](#university-of-gothenburg---dit524) (2016 - Present)
 * [Chalmers & University of Gothenburg - Carolo Cup](#chalmers--university-of-gothenburg---carolo-cup) (2015 - 2016)
+* [Golden Ridge Robotics - Autonomous wheelchair](#golden-ridge-robotics---autonomous-wheelchair)
 
 
 ***
@@ -46,3 +47,5 @@ A team of students from Chalmers and the University of Gothenburg, used the libr
 
 ### Golden Ridge Robotics - Autonomous Wheelchair
 During a Hackathon, organized by Lenovo at Shenzhen (China), an autonomous wheelchair utilizing the Project Tango technology by Google was developed. The project was selected to be presented to the Premier of the State Council of China, Li Keqiang. More information can be found [here](https://platis.solutions/blog/2016/10/17/an-autonomous-wheelchair-meets-li-keqiang/).
+
+![Tanguino](https://platis.solutions/blog/wp-content/uploads/2016/10/wheelchair-render.png)
