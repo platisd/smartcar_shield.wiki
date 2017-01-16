@@ -37,7 +37,7 @@ If you are using the _hardware_ Smartcar shield, i.e. you have adopted the defau
         * [unsigned int getMedianDistance(short iterations)](#unsigned-int-getmediandistanceshort-iterations-2)
     * [Odometer(unsigned int pulsesPerMeter)](#odometerunsigned-int-pulsespermeter)
         * [int attach(unsigned short odometerPin)](#int-attachunsigned-short-odometerpin)
-        * [int attach(unsigned short odometerPin, unsigned short directionPin, boolean forwardDirState)]()
+        * [int attach(unsigned short odometerPin, unsigned short directionPin, boolean forwardDirState)](#int-attachunsigned-short-odometerpin-unsigned-short-directionpin-boolean-forwarddirstate)
         * [void begin()](#void-begin)
         * [unsigned long getDistance()](#unsigned-long-getdistance)
         * [float getSpeed()](#float-getspeed)
