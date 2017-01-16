@@ -48,6 +48,7 @@ If you are using the _hardware_ Smartcar shield, i.e. you have adopted the defau
         * [int calibrate(int measurements)](#int-calibrateint-measurements)
     * [Car(unsigned short shieldOrientation)](#carunsigned-short-shieldorientation)
     * [Car(SteeringMotor *steering, ThrottleMotor *throttle)](#carsteeringmotor-steering-throttlemotor-throttle)
+    * [Car(ShieldMotors *shieldMotors)](#carshieldmotors-shieldmotors)
         * [void begin()](#void-begin-1)
         * [void begin(Odometer &encoder)](#void-beginodometer-encoder)
         * [void begin(HeadingSensor &heading)](#void-beginheadingsensor-heading)
@@ -689,6 +690,16 @@ Car car(useDCMotor(3,4,5), useDCMotor(8,7,6)); //initialize the car, that uses a
 ```arduino
 Car car(useServo(4), useDCMotor(8,7,6)); //initialize the car, that uses a servo motor for steering that is attached to pin 4 and a brushed dc motor to pins 8,7 (direction) and 6 (PWM) for throttling
 ```
+
+### Car(ShieldMotors *shieldMotors)
+Use this constructor in order to initialize the Car with two generic brushed DC motors, using a differential way of steering, connected at arbitrary pins. You can use this if you do not have the Smartcar shield or do not want to use the default motor setup. Utilize the helper functions as demonstrated below.
+```arduino
+unsigned short LEFT_MOTOR[] = {8, 9, 6}; // When pin 8 is set HIGH the motor shall spin "forward". Pin 6 is a PWM that controls the speed
+unsigned short RIGHT_MOTOR[] = {11, 10, 5};
+
+Car wheelchair(useShieldMotors(LEFT_MOTOR, RIGHT_MOTOR)); //Left-hand side motor, Right-hand side motor
+``` 
+
 
 ### void begin()
 ### void begin(Odometer &encoder)
