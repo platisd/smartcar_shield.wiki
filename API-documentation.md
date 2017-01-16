@@ -37,6 +37,7 @@ If you are using the _hardware_ Smartcar shield, i.e. you have adopted the defau
         * [unsigned int getMedianDistance(short iterations)](#unsigned-int-getmediandistanceshort-iterations-2)
     * [Odometer(unsigned int pulsesPerMeter)](#odometerunsigned-int-pulsespermeter)
         * [int attach(unsigned short odometerPin)](#int-attachunsigned-short-odometerpin)
+        * [int attach(unsigned short odometerPin, unsigned short directionPin, boolean forwardDirState)]()
         * [void begin()](#void-begin)
         * [unsigned long getDistance()](#unsigned-long-getdistance)
         * [float getSpeed()](#float-getspeed)
@@ -422,6 +423,18 @@ void setup(){
 }
 void loop(){
 /* your main loop code here to run repeatedly */
+}
+```
+
+### int attach(unsigned short odometerPin, unsigned short directionPin, boolean forwardDirState)
+Similar to [int attach(unsigned short odometerPin)](#int-attachunsigned-short-odometerpin) with the difference that you should use this method if your Odometer can indicate the direction of rotation. Attach the signal that indicates the direction of rotation at `directionPin` and set `forwardDirState` as HIGH or LOW depending on the state of `directionPin` when rotating **forward**.
+
+```arduino
+Odometer encoderLeft(570), encoderRight(570); //570 pulses per meter
+
+void setup() {
+  encoderRight.attach(2, 12, HIGH); // Pulse pin, direction pin, the state of the direction pin when going forward
+  encoderLeft.attach(3, 13, LOW);
 }
 ```
 
