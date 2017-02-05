@@ -5,8 +5,8 @@ In this page the educational initiatives or individual projects that are using o
 
 ## Adopters
 * [1st Gymnasium of Rhodes - Roboholics](#1st-gymnasium-of-rhodes---roboholics) (2015 - Present)
-* [University of Gothenburg - DIT524](#university-of-gothenburg---dit524) (2016 - Present)
-* [Chalmers & University of Gothenburg - Carolo Cup](#chalmers--university-of-gothenburg---carolo-cup) (2015 - 2016)
+* [University of Gothenburg - DIT524](#university-of-gothenburg---dit524) (2016, 2017)
+* [Chalmers & University of Gothenburg - Carolo Cup](#chalmers--university-of-gothenburg---carolo-cup) (2016, 2017)
 * [Golden Ridge Robotics - Autonomous wheelchair](#golden-ridge-robotics---autonomous-wheelchair) (2016)
 
 
