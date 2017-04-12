@@ -859,6 +859,8 @@ Enables the cruise control mode. When the vehicle is in this mode, it tries to m
 
 **Note:** In order to use cruise control, you **must** place the `updateMotors` method in the `loop()`.
 
+**Note:** When cruise control is enabled the car expects the speed to be set in meters per second (e.g. `setSpeed(1.5) for 1.5 m/s forward) and not in the range of -100 to 100.
+
 **Example**
 
 Using the default PID values:
