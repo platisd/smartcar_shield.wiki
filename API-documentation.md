@@ -60,7 +60,7 @@ If you are using the _hardware_ Smartcar shield, i.e. you have adopted the defau
         * [void setAngle(int degrees)](#void-setangleint-degrees)
         * [float getSpeed()](#float-getspeed-1)
         * [int getAngle()](#int-getangle)
-        * [void stop()] (#void-stop)
+        * [void stop()](#void-stop)
         * [void enableCruiseControl(float Kp, float Ki, float Kd, unsigned short frequency)](#void-enablecruisecontrolfloat-kp-float-ki-float-kd-unsigned-short-frequency)
         * [boolean cruiseControlEnabled()](#boolean-cruisecontrolenabled)
         * [void disableCruiseControl()](#void-disablecruisecontrol)
