@@ -854,7 +854,8 @@ car.stop();
 Enables the cruise control mode. When the vehicle is in this mode, it tries to maintain its ground speed, as measured by the encoders. The speed will be stable, regardless of the weight of the car, the battery voltage or other disturbances.
 
 **Note:** The arguments of this method are _optional_. Insert your own if you wish to optimize the PID controller algorithm. For more information on how to do that, please refer to the [FAQ](FAQ). The default values are specified in Car::DEFAULT_KP, Car::DEFAULT_KI and Car::DEFAULT_KD in [Car.cpp](../blob/master/src/Car.cpp).
-**Note:** In order to use cruise control, you must have used at least one encoder in the `Car::begin` function.
+**Note:** In order to use cruise control, you must have used at least one (**calibrated**) encoder in the `Car::begin` function.
+
 **Note:** In order to use cruise control, you **must** place the `updateMotors` method in the `loop()`.
 
 **Example**
