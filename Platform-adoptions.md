@@ -39,6 +39,7 @@ In [DIT524](http://gul.gu.se/public/courseId/71630/lang-en/publicPage.do) an und
 ![DIT524 students](http://i.imgur.com/VOVGVBr.jpg)
 
 2016 class: [Turning software engineers into Makers](https://platis.solutions/blog/2016/06/17/turning-software-engineers-into-makers/)
+
 2017 class: [Projects repository](https://github.com/DIT524-V17), [Presentation event at Delphi](https://www.meetup.com/Embedded-Gothenburg/events/240233177/)
 
 ### Chalmers & University of Gothenburg - Carolo Cup
