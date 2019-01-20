@@ -21,7 +21,8 @@ The platform is equipped the necessary hardware and software to perform the foll
    * [Eagle CAD files](../tree/master/extras/eagle/smartcar_shield)
 * **Software**
    * [Start-up guide]
-   * [API documentation]
+   * [API documentation](https://platisd.github.io/smartcar_shield/index.html)
+   * [Old API documentation (DEPRECATED)]
    * [Example sketches]
    * [FAQ](FAQ)
    * [Library architecture](Library-architecture)
@@ -29,7 +30,7 @@ The platform is equipped the necessary hardware and software to perform the foll
    * [Platform adoptions](Platform-adoptions)
 
 [Start-up guide]:Start-up-guide
-[API documentation]:Old-API-documentation
+[Old API documentation]:Old-API-documentation
 [Example sketches]:Example-sketches
 [Hardware schematics]:Hardware-schematics
 
