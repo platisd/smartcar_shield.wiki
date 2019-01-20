@@ -1,3 +1,6 @@
+# Warning - Deprecated API
+As of `version 5.0.0` this information is no longer valid. It is kept for mainly historical reasons. Some of the documentation here might still be valid, however you should consult the [project' official documentation](https://platisd.github.io/smartcar_shield/) instead that is guaranteed to be up-to-date.
+
 ## Introduction
 Here you can find the [Smartcar shield](../) library's API documentation that will allow you to control the Smartcar platform and read data from various sensors on it. You can find the various accessible API components as well as usage examples. If you want to review how these components are used in a common sketch, please refer to the [Example sketches](Example-sketches) section. Currently, the library supports the following sensors:
 
