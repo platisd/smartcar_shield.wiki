@@ -29,7 +29,7 @@ The platform is equipped the necessary hardware and software to perform the foll
    * [Platform adoptions](Platform-adoptions)
 
 [Start-up guide]:Start-up-guide
-[API documentation]:API-documentation
+[API documentation]:Old-API-documentation
 [Example sketches]:Example-sketches
 [Hardware schematics]:Hardware-schematics
 
